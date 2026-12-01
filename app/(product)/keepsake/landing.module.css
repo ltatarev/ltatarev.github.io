@@ -165,36 +165,21 @@
   font-size: 17px;
   max-width: 42ch;
 }
-.chip {
+/* The official black App Store badge, as Apple supplies it: no background, no radius
+   of its own, no recolour. Apple asks for at least 40px of height on screen and clear
+   space of a quarter of that height around the badge. The lede's bottom margin and the
+   hero gap are wider than 11px, so nothing sits inside that space. */
+.storeBadge {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-chip);
-  padding: 9px 18px 9px 14px;
-  font-size: 13px;
-  color: var(--text2);
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
+  height: 44px;
+  margin-top: 11px;
 }
-.chip:hover {
-  border-color: var(--text2);
-  color: var(--text);
-}
-.chipWax {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--seal);
-  position: relative;
-  flex: none;
-}
-.chipWax::after {
-  content: '';
-  position: absolute;
-  inset: 3.2px;
-  border-radius: 50%;
-  background: var(--seal-inner);
+.storeBadge img {
+  height: 100%;
+  width: auto;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 /* ============================================================

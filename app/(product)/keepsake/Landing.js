@@ -173,7 +173,7 @@ export function Landing() {
             <a href="#private">Private</a>
           </nav>
           <a className={styles.headNote} href={APP_STORE} target="_blank" rel="noopener noreferrer">
-            Get it on the App Store
+            Available on the App Store
           </a>
         </div>
       </header>
@@ -193,9 +193,9 @@ export function Landing() {
                   One question each evening. Write an answer and the day’s piece drops into place.
                   By the 31st you have a picture of the month, and a month of writing behind it.
                 </p>
-                <a className={styles.chip} href={APP_STORE} target="_blank" rel="noopener noreferrer">
-                  <span className={styles.chipWax} />
-                  Download on the App Store
+                <a className={styles.storeBadge} href={APP_STORE} target="_blank" rel="noopener noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/keepsake/app-store-badge.svg" alt="Download on the App Store" draggable="false" />
                 </a>
               </div>
 
