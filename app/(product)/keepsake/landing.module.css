@@ -115,6 +115,11 @@
   font-size: 12px;
   color: var(--muted);
   flex: none;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.headNote:hover {
+  color: var(--text2);
 }
 
 /* ============================================================
@@ -169,6 +174,12 @@
   padding: 9px 18px 9px 14px;
   font-size: 13px;
   color: var(--text2);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.chip:hover {
+  border-color: var(--text2);
+  color: var(--text);
 }
 .chipWax {
   width: 11px;

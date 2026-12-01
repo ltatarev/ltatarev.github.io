@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
+import { APP_STORE } from './appstore';
 import { Board, PIECE_COUNT } from './Board';
 import { Glyph } from './Glyph';
 import styles from './landing.module.css';
@@ -171,7 +172,9 @@ export function Landing() {
             <a href="#sealed">Sealed</a>
             <a href="#private">Private</a>
           </nav>
-          <span className={styles.headNote}>Coming soon to iPhone</span>
+          <a className={styles.headNote} href={APP_STORE} target="_blank" rel="noopener noreferrer">
+            Get it on the App Store
+          </a>
         </div>
       </header>
 
@@ -190,10 +193,10 @@ export function Landing() {
                   One question each evening. Write an answer and the day’s piece drops into place.
                   By the 31st you have a picture of the month, and a month of writing behind it.
                 </p>
-                <span className={styles.chip}>
+                <a className={styles.chip} href={APP_STORE} target="_blank" rel="noopener noreferrer">
                   <span className={styles.chipWax} />
-                  Coming soon to iPhone
-                </span>
+                  Download on the App Store
+                </a>
               </div>
 
               <Board rootRef={boardRef} />

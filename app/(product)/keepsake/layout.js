@@ -1,4 +1,5 @@
 import { Poppins, Source_Serif_4 } from 'next/font/google';
+import { SMART_BANNER } from './appstore';
 import './keepsake.css';
 import styles from './shell.module.css';
 
@@ -29,6 +30,11 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: '#efebe3',
+};
+
+// The Smart App Banner iOS Safari draws above every Keepsake page.
+export const metadata = {
+  other: { 'apple-itunes-app': SMART_BANNER },
 };
 
 export default function KeepsakeLayout({ children }) {
