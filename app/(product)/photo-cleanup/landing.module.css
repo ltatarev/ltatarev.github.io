@@ -1,35 +1,29 @@
 /* The Photo Cleanup landing page. Tokens, the reset and the base element styles
-   all come from app/(product)/product.css — this file only holds what's specific
-   to this page. */
+   come from ./photo-cleanup.css. This file only holds what is specific to this
+   page. It follows the app's "Printed Album" rules (DESIGN.md in the photocleanup
+   repo): flat white cards on cream, one accent, terracotta only for deletion,
+   the serif only for titles and figures, no gradients and no eyebrows. */
 
 .wrap {
   width: min(1080px, 100% - 48px);
   margin-inline: auto;
 }
-.eyebrow {
-  font-size: var(--t-caption);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin: 0;
-}
 
 /* ============================================================
-   Scroll progress — drawn as the app's own StorageBar
+   Scroll progress — drawn as the app's own progress bar
    ============================================================ */
 .progress {
   position: fixed;
   inset: 0 0 auto 0;
   height: 3px;
-  background: var(--warm-200);
+  background: var(--track);
   z-index: 60;
 }
 .progressFill {
   display: block;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--green-600), var(--green-550));
+  background: var(--accent);
 }
 
 /* ============================================================
@@ -39,17 +33,14 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: var(--s-2xl);
   padding: var(--s-lg) 0;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(160%) blur(20px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s ease;
 }
 .isStuck {
-  border-bottom-color: var(--border);
+  border-bottom-color: var(--paper-200);
 }
 .navInner {
   display: flex;
@@ -62,26 +53,24 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: var(--t-headline);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
   text-decoration: none;
   margin-right: auto;
 }
-/* The app icon ships square and unrounded, so the corner goes on here. */
 .brandMark {
   width: 30px;
   height: 30px;
   border-radius: 9px;
   overflow: hidden;
-  display: grid;
-  place-items: center;
   flex: none;
 }
 .brandMark img {
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
 }
 .navLinks {
@@ -97,73 +86,101 @@
 .navLinks a:hover {
   color: var(--text);
 }
+/* pill-accent from the app */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 13px;
+  padding: 5px 12px;
   border-radius: var(--r-full);
   background: var(--accent-subtle);
-  color: var(--green-700);
+  color: var(--accent);
   font-size: var(--t-caption);
   font-weight: 600;
-  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 .chipDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--green-550);
+  background: currentColor;
+}
+/* pill-neutral from the app */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--r-full);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-size: var(--t-caption);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /* ============================================================
    Hero
    ============================================================ */
 .hero {
-  position: relative;
-  padding: clamp(32px, 4.5vw, 56px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(24px, 4vw, 48px) 0 clamp(48px, 7vw, 88px);
   text-align: center;
-  overflow: hidden;
 }
-.heroWash {
+
+/* The home pile of three prints: the app's splash and the front of its home. */
+.heroPile {
+  position: relative;
+  width: 168px;
+  height: 120px;
+  margin: 0 auto var(--s-lg);
+}
+.heroPrint {
   position: absolute;
   left: 50%;
-  top: -18%;
-  translate: -50% 0;
-  width: min(900px, 120%);
-  aspect-ratio: 1;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(62, 142, 108, 0.13),
-    rgba(62, 142, 108, 0) 62%
-  );
-  pointer-events: none;
+  top: 50%;
+  width: 112px;
+  height: 80px;
+  margin: -40px 0 0 -56px;
+  border: 4px solid var(--white);
+  border-radius: var(--r-thumb);
+  box-shadow: var(--sh-float);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-/* The wash is a 900px-square backdrop and the one child that must stay out of
-   flow. `.hero > *` matches it too and has the same specificity, so without the
-   :not() it wins on order and resets the wash to `relative` — which drops it back
-   into the layout and pushes every line of hero copy ~900px down the page. */
-.hero > *:not(.heroWash) {
-  position: relative;
+.heroPrint:nth-child(1) {
+  background: var(--ph-sand);
+  transform: translate(-14px, -2px) rotate(-7deg);
 }
+.heroPrint:nth-child(2) {
+  background: var(--ph-rose);
+  transform: translate(14px, -6px) rotate(7deg);
+}
+.heroPrint:nth-child(3) {
+  background: var(--ph-sky);
+}
+.heroPile:hover .heroPrint:nth-child(1) {
+  transform: translate(-26px, -4px) rotate(-11deg);
+}
+.heroPile:hover .heroPrint:nth-child(2) {
+  transform: translate(26px, -8px) rotate(11deg);
+}
+
 .heroTitle {
+  font-family: var(--serif);
   font-size: var(--t-display);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.03;
-  margin: var(--s-lg) auto var(--s-xl);
-  max-width: 15ch;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  margin: 0 auto var(--s-xl);
+  max-width: 13ch;
 }
 .heroTitle em {
-  font-style: normal;
+  font-style: italic;
   color: var(--accent);
 }
 .heroSub {
-  font-size: clamp(17px, 1.7vw, 21px);
+  font-size: clamp(17px, 1.7vw, 20px);
   color: var(--text-2);
   line-height: 1.55;
-  max-width: 56ch;
+  max-width: 54ch;
   margin: 0 auto var(--s-3xl);
 }
 .heroCta {
@@ -177,36 +194,37 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 52px;
   padding: 14px var(--s-2xl);
   border-radius: var(--r-full);
   font-size: var(--t-headline);
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   cursor: pointer;
   transition:
-    transform 0.18s ease,
-    opacity 0.18s ease,
+    transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1),
     background-color 0.18s ease;
 }
-.btn:hover {
-  transform: translateY(-1px);
-}
+/* The app's press: a spring to 97%. */
 .btn:active {
-  transform: translateY(0);
-  opacity: 0.85;
+  transform: scale(0.97);
 }
 .btnPrimary {
   background: var(--accent);
-  color: var(--white);
+  color: var(--on-accent);
 }
-.btnGhost {
+.btnPrimary:hover {
+  background: color-mix(in srgb, var(--accent) 90%, var(--white));
+}
+.btnOutline {
   background: transparent;
-  color: var(--text);
-  border-color: var(--border);
+  color: var(--accent);
+  border-color: var(--accent);
 }
-.btnGhost:hover {
-  background: var(--bg-2);
+.btnOutline:hover {
+  background: var(--accent-subtle);
 }
 .heroNote {
   font-size: var(--t-foot);
@@ -219,12 +237,6 @@
   gap: var(--s-sm);
   justify-content: center;
   margin-top: var(--s-3xl);
-}
-.heroChips .chip {
-  background: var(--elevated);
-  color: var(--text-2);
-  border: 1px solid var(--border);
-  font-weight: 500;
 }
 
 /* ============================================================
@@ -239,7 +251,7 @@
 }
 .tourStage {
   position: sticky;
-  top: 104px;
+  top: 96px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -252,8 +264,8 @@
 .tourDot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--warm-300);
+  border-radius: var(--r-full);
+  background: var(--paper-200);
   border: 0;
   padding: 0;
   cursor: pointer;
@@ -264,7 +276,6 @@
 .tourDot.isActive {
   background: var(--accent);
   width: 22px;
-  border-radius: var(--r-full);
 }
 
 .tourSteps {
@@ -280,26 +291,18 @@
   transition: opacity 0.45s ease;
 }
 .stepLabel {
-  display: inline-flex;
+  composes: pill;
   align-self: flex-start;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: var(--r-full);
-  background: var(--bg-2);
-  color: var(--text-2);
-  font-size: var(--t-caption);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: var(--s-lg);
 }
 .step h2 {
+  font-family: var(--serif);
   font-size: var(--t-title1);
-  font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
   margin: 0 0 var(--s-lg);
-  max-width: 18ch;
+  max-width: 16ch;
 }
 .step p {
   font-size: clamp(16px, 1.4vw, 18px);
@@ -308,13 +311,12 @@
   margin: 0;
   max-width: 46ch;
 }
-.stepMeta {
+.step .stepMeta {
   margin-top: var(--s-xl);
   padding-top: var(--s-lg);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--paper-200);
   font-size: var(--t-foot);
   color: var(--text-3);
-  max-width: 46ch;
 }
 
 /* ============================================================
@@ -322,10 +324,12 @@
    ============================================================ */
 .device {
   --dw: 300px;
+  /* The screens are drawn on a fixed 278 × 598 canvas; --k fits it to the glass. */
+  --k: 1;
   width: var(--dw);
   aspect-ratio: 300/620;
   flex: none;
-  background: var(--warm-900);
+  background: var(--ink-900);
   border-radius: 56px;
   padding: 11px;
   box-shadow: var(--sh-device);
@@ -339,7 +343,7 @@
   top: 26%;
   width: 2px;
   height: 56px;
-  background: var(--warm-700);
+  background: var(--ink-700);
   border-radius: 2px;
 }
 .deviceScreen {
@@ -358,407 +362,596 @@
   width: 82px;
   height: 22px;
   border-radius: var(--r-full);
-  background: var(--warm-900);
+  background: var(--ink-900);
   z-index: 5;
 }
 .screen {
   position: absolute;
-  inset: 0;
-  padding: 38px 14px 14px;
+  top: 0;
+  left: 0;
+  width: 278px;
+  height: 598px;
+  zoom: var(--k);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 14px 14px;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s ease;
-  font-size: 10px;
-  line-height: 1.35;
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: left;
 }
 .screen.isActive {
   opacity: 1;
   visibility: visible;
 }
-
-/* device typography scale-down */
-.sEyebrow {
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-3);
+.screen p {
   margin: 0;
 }
-.sTitle {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 2px 0 0;
-}
-.sSection {
-  font-size: 11px;
-  font-weight: 600;
-  margin: 12px 0 7px;
-  letter-spacing: -0.01em;
-}
+
+/* ---------- shared pieces inside the phone ---------- */
 .sRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.sAvatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--bg-2);
-  display: grid;
-  place-items: center;
-  flex: none;
+.sWordmark {
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.15;
 }
-
-/* green hero card */
-.sHero {
-  background: var(--hero-gradient);
-  border-radius: var(--r-xl);
-  padding: 13px;
-  color: var(--white);
-  margin-top: 11px;
-  box-shadow: var(--sh-card);
-}
-.sHeroLabel {
-  font-size: 9px;
-  opacity: 0.85;
-  margin: 0;
-}
-.sHeroValue {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin: 1px 0 2px;
-  line-height: 1.05;
-}
-.sHeroNote {
-  font-size: 8px;
-  opacity: 0.78;
-  margin: 0 0 10px;
-}
-.sPill {
+.sScanned {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: var(--white);
-  color: var(--green-700);
-  font-size: 9px;
-  font-weight: 600;
-  padding: 6px 13px;
+  font-size: 8.5px;
+  color: var(--text-2);
+}
+.sTabTitle,
+.sScreenTitle {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.12;
+}
+.sSectionTitle {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.16;
+  margin-top: 14px !important;
+  margin-bottom: 7px !important;
+}
+.sMeta {
+  font-size: 9.5px;
+  color: var(--text-2);
+}
+.sLead {
+  font-size: 9.5px;
+  color: var(--text-2);
+  margin: 6px 0 2px !important;
+}
+.sFigure {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text);
+}
+.sPrimary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  margin-top: 11px;
   border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11.4px;
+  font-weight: 600;
+}
+.sReassure {
+  margin-top: 6px !important;
+  text-align: center;
+  font-size: 8.5px;
+  color: var(--text-2);
 }
 
-/* storage bar */
+/* review header: back chevron, centred serif title */
+.sHeader {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  min-height: 28px;
+}
+.sBack {
+  color: var(--accent);
+}
+.sHeaderTitle {
+  font-family: var(--serif);
+  font-size: 17px;
+  text-align: center;
+}
+.sProgressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 8.5px;
+  color: var(--text-2);
+}
+.sBar {
+  flex: 1;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--track);
+  overflow: hidden;
+}
+.sBar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ---------- dock: floating tab bar plus the Ready to delete tray ---------- */
+.sDock {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 6px;
+}
+.sTabBar {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  height: 46px;
+  padding: 6px;
+  border-radius: var(--r-full);
+  background: var(--elevated);
+  box-shadow: var(--sh-float);
+}
+.sTab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  color: var(--text-2);
+  font-size: 7.6px;
+}
+.sTab.isActive {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+.sTray {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--elevated);
+  color: var(--text-2);
+  box-shadow: var(--sh-float);
+}
+.sTrayCount {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  padding: 2px 4px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 7.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Clean (home) ---------- */
 .sStorage {
-  margin-top: 11px;
+  margin-top: 6px;
+}
+.sStorageTrack {
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--track);
+  overflow: hidden;
+}
+.sStorageUsed {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+/* The space that could go: a stripe inside the used part, at its end. */
+.sStorageReclaim {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 5%;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 2px, var(--accent-reclaim) 2px 4px);
 }
 .sStorageLabels {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
-  color: var(--text-3);
-  margin-bottom: 4px;
-}
-.sTrack {
-  height: 6px;
-  border-radius: var(--r-full);
-  background: var(--bg-2);
-  overflow: hidden;
-}
-.sTrackFill {
-  display: block;
-  height: 100%;
-  border-radius: var(--r-full);
-  background: var(--green-500);
-  width: 0;
-}
-.sTrackThin {
-  height: 3px;
-}
-
-/* category tiles */
-.sGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-}
-.sTile {
-  background: var(--elevated);
-  border-radius: var(--r-xl);
-  padding: 9px;
-  box-shadow: var(--sh-card);
-  border: 1px solid var(--border);
-}
-.sTileTop {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-}
-.sThumb {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--r-md);
-  flex: none;
-}
-.sBadge {
-  font-size: 8px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: var(--r-full);
-  background: var(--bg-2);
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 8.5px;
   color: var(--text-2);
 }
-.sTileTitle {
-  font-size: 10px;
+.sStorageLabels b {
+  color: var(--text);
   font-weight: 600;
-  margin: 8px 0 1px;
-  letter-spacing: -0.01em;
-}
-.sTileMeta {
-  font-size: 8px;
-  color: var(--text-3);
-  margin: 0;
 }
 
-/* dock */
-.sDock {
+.sPile {
+  position: relative;
+  height: 139px;
+  margin-top: 13px;
+}
+.sPrint {
   position: absolute;
   left: 50%;
-  bottom: 12px;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  background: var(--warm-900);
-  border-radius: var(--r-full);
-  padding: 5px;
-  box-shadow: var(--sh-dock);
+  border: 3px solid var(--white);
+  border-radius: 7px;
+  box-shadow: 0 4px 11px rgba(15, 21, 30, 0.16);
 }
-.sDockItem {
+.sPrintLeft {
+  top: 13px;
+  width: 150px;
+  height: 106px;
+  margin-left: -91px;
+  transform: rotate(-7deg);
+}
+.sPrintRight {
+  top: 8px;
+  width: 150px;
+  height: 106px;
+  margin-left: -60px;
+  transform: rotate(6deg);
+}
+.sPrintFront {
+  top: 16px;
+  width: 156px;
+  height: 111px;
+  margin-left: -78px;
+  box-shadow: 0 7px 17px rgba(15, 21, 30, 0.22);
+}
+.sNextHead {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 9px;
-  border-radius: var(--r-full);
-  font-size: 8px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+.sWins {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sWin {
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--elevated);
+}
+.sWinPile {
+  position: relative;
+  height: 40px;
+  margin-bottom: 6px;
+}
+.sWinBack,
+.sWinFront {
+  position: absolute;
+  inset: 4px 6px 0;
+  border: 2px solid var(--white);
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(15, 21, 30, 0.14);
+}
+.sWinBack {
+  transform: rotate(-8deg);
+}
+.sWinLabel {
+  font-size: 9.4px;
   font-weight: 600;
-  color: var(--warm-400);
 }
-.sDockItem.isActive {
-  background: var(--green-500);
-  color: var(--white);
+.sWinCount {
+  font-size: 8.5px;
+  color: var(--text-2);
 }
 
-/* swipe deck */
-.sCardStack {
+/* ---------- Review deck ---------- */
+.sDeck {
   position: relative;
-  margin-top: 11px;
-  height: 250px;
+  flex: 1;
+  margin: 12px 0 14px;
 }
-.sCard {
+.sDeckLayer {
+  position: absolute;
+  border-radius: 17px;
+  background: var(--elevated);
+  box-shadow: 0 1px 3px rgba(15, 21, 30, 0.08);
+}
+.sDeckLayer1 {
+  inset: 6px 8px -6px;
+  background: color-mix(in srgb, var(--elevated) 80%, var(--paper-200));
+}
+.sDeckLayer2 {
+  inset: 12px 16px -11px;
+  background: color-mix(in srgb, var(--elevated) 55%, var(--paper-200));
+}
+.sDeckCard {
   position: absolute;
   inset: 0;
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  box-shadow: var(--sh-card);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 17px;
+  background: var(--elevated);
+  box-shadow: var(--sh-float);
 }
-.sCardBack {
-  inset: 10px 8px -10px;
-  background: var(--warm-200);
-  z-index: 0;
+.sDeckPhoto {
+  position: relative;
+  flex: 1;
+  border-radius: 11px;
 }
-.sCardFront {
-  background: var(--ph-b);
-  z-index: 1;
-}
-.sTag {
+.sBest {
   position: absolute;
-  top: 9px;
-  left: 9px;
-  background: var(--white);
-  color: var(--green-700);
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 4px 8px;
+  top: 7px;
+  left: 7px;
+  padding: 2px 7px;
   border-radius: var(--r-full);
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 7.8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-.sMetaChip {
+/* The verdict stamp, armed: filled with the keep colour. */
+.sStamp {
   position: absolute;
-  left: 9px;
-  bottom: 9px;
-  right: 9px;
-  background: rgba(28, 26, 24, 0.62);
-  backdrop-filter: blur(8px);
-  color: var(--white);
-  border-radius: var(--r-md);
-  padding: 6px 8px;
-  font-size: 8px;
-  line-height: 1.35;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--serif);
+  font-size: 15px;
+  box-shadow: var(--sh-float);
+  rotate: -4deg;
 }
-.sMetaChip strong {
-  display: block;
+.sDeckFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 8px;
+  font-size: 9.4px;
+  color: var(--text-2);
+}
+.sDeckFact {
+  margin-top: 3px !important;
+  font-size: 9.4px;
+}
+.sTextActions {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 8px;
+  font-size: 9.6px;
   font-weight: 600;
-  font-size: 9px;
+  color: var(--accent);
 }
-.sActions {
+.sTextActions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sVerdicts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sVerdicts span {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: 14px;
+  gap: 5px;
+  height: 38px;
+  border-radius: var(--r-full);
+  font-size: 11.4px;
+  font-weight: 600;
 }
-.sCircle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  box-shadow: var(--sh-action);
-  color: var(--white);
-  flex: none;
+.sVerdictDelete {
+  background: var(--delete-subtle);
+  color: var(--delete-ink);
 }
-.sCircleDelete {
-  background: var(--delete);
-}
-.sCircleKeep {
-  background: var(--keep);
-}
-.sCircleUndo {
-  width: 32px;
-  height: 32px;
-  background: var(--bg-2);
-  color: var(--text-2);
+.sVerdictKeep {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .sCaption {
+  margin-top: 7px !important;
   text-align: center;
-  font-size: 8px;
+  font-size: 8.5px;
   color: var(--text-3);
-  margin: 9px 0 0;
 }
 
-/* review */
-.sPhotoGrid {
+/* ---------- Ready to delete ---------- */
+.sGroupHead {
+  margin: 12px 0 6px !important;
+  font-size: 9.4px;
+  font-weight: 600;
+}
+.sGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  margin-top: 11px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
 }
-.sPhoto {
-  aspect-ratio: 1;
-  border-radius: var(--r-md);
+.sCell {
   position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
 }
-.sCheck {
+.sPutBack {
   position: absolute;
-  right: 4px;
-  top: 4px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--delete);
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
   display: grid;
   place-items: center;
+  border-radius: 50%;
+  background: rgba(23, 28, 38, 0.55);
   color: var(--white);
 }
-.sSummary {
-  background: var(--elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 10px;
-  margin-top: 11px;
-  box-shadow: var(--sh-card);
+.sPinned {
+  margin-top: auto;
+  padding-top: 10px;
 }
-.sSummaryRow {
+.sDanger {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 9px;
-  padding: 4px 0;
-}
-.sSummaryRow + .sSummaryRow {
-  border-top: 1px solid var(--border);
-}
-.sSummaryRow span:first-child {
-  color: var(--text-2);
-}
-.sSummaryRow span:last-child {
-  font-weight: 600;
-}
-.sCta {
-  display: block;
-  text-align: center;
+  min-height: 38px;
+  padding: 0 16px;
   border-radius: var(--r-full);
-  padding: 10px;
-  font-size: 10px;
-  font-weight: 600;
-  margin-top: 11px;
-}
-.sCtaDanger {
   background: var(--delete);
   color: var(--white);
+  font-size: 11.4px;
+  font-weight: 600;
 }
-.sCtaQuiet {
-  background: transparent;
+.sNote {
+  margin-top: 7px !important;
+  text-align: center;
+  font-size: 8.5px;
   color: var(--text-2);
-  font-weight: 500;
+}
+.sTextAction {
+  display: block;
+  margin-top: 6px;
+  text-align: center;
+  font-size: 9.6px;
+  font-weight: 600;
+  color: var(--accent);
 }
 
-/* organize */
-.sSegment {
+/* ---------- Discover ---------- */
+.sThemeHead {
   display: flex;
-  gap: 2px;
-  background: var(--bg-2);
-  border-radius: var(--r-full);
-  padding: 3px;
-  margin-top: 11px;
-}
-.sSegmentItem {
-  flex: 1;
-  text-align: center;
-  font-size: 9px;
-  font-weight: 600;
+  align-items: center;
+  justify-content: space-between;
   color: var(--text-2);
-  padding: 6px 0;
-  border-radius: var(--r-full);
 }
-.sSegmentItem.isActive {
-  background: var(--elevated);
+.sThemeHead .sSectionTitle {
   color: var(--text);
-  box-shadow: var(--sh-card);
+  margin-top: 12px !important;
+  margin-bottom: 6px !important;
 }
-.sAlbumGrid {
+.sTags {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  margin-top: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
-.sAlbum {
+.sTag {
+  padding: 6px;
+  border-radius: 12px;
   background: var(--elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 9px;
-  box-shadow: var(--sh-card);
 }
-.sAlbumDot {
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  margin-bottom: 7px;
+.sTagPrint {
+  display: block;
+  height: 46px;
+  margin-bottom: 5px;
+  border: 2px solid var(--white);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(15, 21, 30, 0.14);
 }
-.sAlbumName {
-  font-size: 9px;
+.sTagName {
+  font-size: 9.4px;
   font-weight: 600;
-  margin: 0;
 }
-.sAlbumCount {
-  font-size: 8px;
-  color: var(--text-3);
-  margin: 0;
+.sTagCount {
+  font-size: 8.5px;
+  color: var(--text-2);
+}
+.sPrivacy {
+  margin-top: auto !important;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-size: 8.8px;
+}
+
+/* ---------- Sort (Inbox) ---------- */
+.sInbox {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--elevated);
+}
+.sHeroFigure {
+  font-family: var(--serif);
+  font-size: 33px;
+  line-height: 1.05;
+}
+.sInboxTrack {
+  height: 4px;
+  margin: 9px 0 5px;
+  border-radius: var(--r-full);
+  background: var(--track);
+  overflow: hidden;
+}
+.sInboxTrack span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+.sList {
+  padding: 0 11px;
+  border-radius: 16px;
+  background: var(--elevated);
+}
+.sListRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  color: var(--text-2);
+}
+.sListRow + .sListRow {
+  border-top: 1px solid var(--border);
+}
+.sListPrint {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 2px solid var(--white);
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgba(15, 21, 30, 0.14);
+}
+.sListText {
+  flex: 1;
+}
+.sListText p:first-child {
+  color: var(--text);
+  font-size: 10.6px;
+  font-weight: 600;
+}
+.sListText p:last-child {
+  font-size: 9.2px;
 }
 
 /* ============================================================
@@ -768,15 +961,17 @@
   padding: clamp(56px, 8vw, 104px) 0;
 }
 .sectionHead {
-  max-width: 44ch;
+  max-width: 40ch;
   margin-bottom: var(--s-4xl);
 }
-.sectionHead h2 {
+.sectionHead h2,
+.priceLead h2 {
+  font-family: var(--serif);
   font-size: var(--t-title1);
-  font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.1;
-  margin: var(--s-md) 0 var(--s-md);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin: 0 0 var(--s-lg);
 }
 .sectionHead p {
   color: var(--text-2);
@@ -788,26 +983,18 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--s-lg);
 }
+/* Flat Card Rule: white on cream, no border, no shadow. */
 .card {
   background: var(--elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-card);
   padding: var(--s-2xl);
-  box-shadow: var(--sh-card);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(28, 26, 24, 0.08);
 }
 .cardIcon {
   width: 44px;
   height: 44px;
   border-radius: var(--r-md);
   background: var(--accent-subtle);
-  color: var(--green-700);
+  color: var(--accent);
   display: grid;
   place-items: center;
   margin-bottom: var(--s-lg);
@@ -816,7 +1003,6 @@
   font-size: var(--t-headline);
   font-weight: 600;
   margin: 0 0 var(--s-sm);
-  letter-spacing: -0.01em;
 }
 .card p {
   margin: 0;
@@ -833,54 +1019,38 @@
 }
 .price {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
   gap: clamp(24px, 5vw, 64px);
   align-items: center;
 }
 .priceLead h2 {
-  font-size: var(--t-title1);
-  font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.1;
-  margin: var(--s-md) 0 var(--s-2xl);
+  max-width: 15ch;
+  margin-bottom: var(--s-2xl);
 }
 .priceCard {
-  background: var(--hero-gradient);
-  color: var(--white);
-  border-radius: 28px;
+  background: var(--elevated);
+  border-radius: var(--r-card);
   padding: var(--s-3xl);
   text-align: center;
-  box-shadow: 0 20px 44px rgba(46, 122, 92, 0.28);
-}
-.priceBadge {
-  display: inline-block;
-  padding: 5px 13px;
-  border-radius: var(--r-full);
-  background: rgba(255, 255, 255, 0.18);
-  font-size: var(--t-caption);
-  font-weight: 600;
-  letter-spacing: 0.04em;
 }
 .priceValue {
-  font-size: clamp(48px, 6vw, 62px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  margin: var(--s-lg) 0 2px;
+  font-family: var(--serif);
+  font-size: clamp(64px, 7vw, 80px);
+  font-weight: 400;
   line-height: 1;
+  margin: var(--s-xl) 0 var(--s-xs);
 }
 .priceOnce {
   font-size: var(--t-sub);
-  opacity: 0.85;
+  color: var(--text-2);
   margin: 0 0 var(--s-2xl);
 }
 .priceBtn {
-  background: var(--white);
-  color: var(--green-700);
   width: 100%;
 }
 .priceFoot {
   font-size: var(--t-caption);
-  opacity: 0.8;
+  color: var(--text-3);
   margin: var(--s-lg) 0 0;
 }
 .tiers {
@@ -910,18 +1080,18 @@
   display: grid;
   place-items: center;
   background: var(--accent-subtle);
-  color: var(--green-700);
+  color: var(--accent);
 }
 .tickStar {
-  background: var(--amber-100);
-  color: #8a6316;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* ============================================================
    Footer
    ============================================================ */
 .footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--paper-200);
   padding: var(--s-4xl) 0;
 }
 .footerInner {
@@ -1025,14 +1195,17 @@
     grid-template-columns: 1fr;
     gap: var(--s-2xl);
   }
+  /* The solid page colour under the phone is functional: it hides the steps
+     that scroll behind the sticky device. */
   .tourStage {
-    top: 76px;
+    top: 64px;
     z-index: 20;
     padding: var(--s-md) 0 var(--s-lg);
-    background: linear-gradient(var(--bg) 78%, transparent);
+    background: var(--bg);
   }
   .device {
     --dw: 210px;
+    --k: calc(194 / 278);
     border-radius: 40px;
     padding: 8px;
   }
@@ -1043,16 +1216,6 @@
     width: 60px;
     height: 16px;
     top: 7px;
-  }
-  .screen {
-    padding: 28px 10px 10px;
-    font-size: 9px;
-  }
-  .sHeroValue {
-    font-size: 24px;
-  }
-  .sCardStack {
-    height: 170px;
   }
   .step {
     min-height: auto;
@@ -1081,8 +1244,7 @@
   .screen {
     transition: none;
   }
-  .card:hover,
-  .btn:hover {
+  .btn:active {
     transform: none;
   }
 }

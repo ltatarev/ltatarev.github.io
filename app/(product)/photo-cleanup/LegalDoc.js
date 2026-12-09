@@ -126,9 +126,6 @@ export function LegalDoc({ title, lastUpdated, draft, shortVersion, sections }) 
 
       <main className={styles.wrap}>
         <div className={styles.docHead}>
-          <p className={`${styles.eyebrow} ${styles.reveal}`} data-reveal>
-            Legal
-          </p>
           <h1 className={styles.reveal} data-reveal>
             {title}
           </h1>

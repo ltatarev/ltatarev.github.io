@@ -17,14 +17,14 @@
   position: fixed;
   inset: 0 0 auto 0;
   height: 3px;
-  background: var(--warm-200);
+  background: var(--track);
   z-index: 60;
 }
 .progressFill {
   display: block;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--green-600), var(--green-550));
+  background: var(--accent);
 }
 
 /* nav */
@@ -52,8 +52,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: var(--t-headline);
-  font-weight: 600;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
   letter-spacing: -0.01em;
   text-decoration: none;
   color: var(--text);
@@ -88,20 +90,13 @@
 .docHead {
   padding: clamp(40px, 6vw, 80px) 0 var(--s-3xl);
 }
-.eyebrow {
-  font-size: var(--t-caption);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin: 0;
-}
 /* Larger than --t-title1: a legal document opens on its title and nothing else. */
 .docHead h1 {
-  font-size: clamp(30px, 4.4vw, 46px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.6vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
   margin: var(--s-md) 0 var(--s-md);
 }
 .docHeadDate {
@@ -122,18 +117,18 @@
   font-size: var(--t-headline);
   font-weight: 600;
   margin: 0 0 var(--s-sm);
-  color: var(--green-700);
+  color: var(--accent);
 }
 .tldr p {
   margin: 0;
   font-size: var(--t-callout);
-  color: var(--warm-700);
+  color: var(--ink-700);
 }
 .tldr ul {
   margin: var(--s-md) 0 0;
   padding-left: 1.1em;
   font-size: var(--t-callout);
-  color: var(--warm-700);
+  color: var(--ink-700);
 }
 .tldr li {
   margin-bottom: var(--s-xs);
@@ -141,7 +136,7 @@
 
 /* draft banner — DELETE THIS BLOCK BEFORE PUBLISHING */
 .draft {
-  background: var(--amber-100);
+  background: color-mix(in srgb, var(--amber) 16%, var(--white));
   border: 1px solid #e8d19a;
   border-radius: var(--r-lg);
   padding: var(--s-lg) var(--s-xl);
@@ -221,9 +216,10 @@
   padding-top: 0;
 }
 .prose h2 {
+  font-family: var(--serif);
   font-size: var(--t-title2);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: 0;
   margin: 0 0 var(--s-md);
   line-height: 1.2;
 }
@@ -253,7 +249,7 @@
   color: var(--accent);
 }
 .ph {
-  background: var(--amber-100);
+  background: color-mix(in srgb, var(--amber) 16%, var(--white));
   color: #7a5a10;
   border-radius: var(--r-sm);
   padding: 1px 6px;
@@ -264,17 +260,17 @@
 
 /* the one genuinely important clause gets its own treatment */
 .callout {
-  background: var(--coral-100);
+  background: var(--delete-subtle);
   border-radius: var(--r-xl);
   padding: var(--s-xl) var(--s-2xl);
   margin: 0 0 var(--s-lg);
 }
 .callout p {
-  color: var(--coral-700);
+  color: var(--delete-ink);
   margin: 0;
 }
 .callout p strong {
-  color: var(--coral-700);
+  color: var(--delete-ink);
 }
 
 .footer {

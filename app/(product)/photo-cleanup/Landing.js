@@ -7,7 +7,8 @@ import styles from './landing.module.css';
 
 // Where to email about the launch. One constant so the hero and the price card
 // can't drift apart.
-const MAILTO = 'mailto:cistern_scooter.8r@icloud.com?subject=Tell%20me%20when%20Photo%20Cleanup%20launches';
+const MAILTO =
+  'mailto:cistern_scooter.8r@icloud.com?subject=Tell%20me%20when%20Photo%20Cleanup%20launches';
 
 // The tour. Each step is paired by index with the screen of the same index in
 // SCREENS — scrolling a step past the trigger line swaps the phone to its screen,
@@ -15,38 +16,40 @@ const MAILTO = 'mailto:cistern_scooter.8r@icloud.com?subject=Tell%20me%20when%20
 const STEPS = [
   {
     label: 'Clean',
-    dot: 'Clean',
-    title: 'See what’s actually taking up space',
-    body: 'One scan sorts your library into duplicates, near-identical shots, blurry photos, screenshots and big videos — each with a real size next to it.',
-    meta: 'Sizes are measured, not guessed. If a category will only free 40 MB, it says 40 MB.',
+    title: 'One pile at a time, biggest first',
+    body: 'One scan sorts your library into duplicates, similar shots, blurry photos, screenshots and big videos. Home puts the next pile in front, with its real size next to it.',
+    meta: 'Sizes are measured, not guessed. An estimate says “≈”, and a small pile says it is small.',
   },
   {
-    label: 'Clean · Duplicates',
-    dot: 'Duplicates',
+    label: 'Review',
     title: 'Keep the good one, drop the rest',
-    body: 'Go through a set one photo at a time. Swipe right to keep, left to delete. The sharpest shot of each set is marked for you, and undo is always one tap away.',
-    meta: 'Prefer a grid? Switch the whole app to grid view in Settings.',
+    body: 'Go through a pile one photo at a time. Swipe right to keep, left to delete, up to put it in an album, down to skip. The sharpest shot of each set wears a gold “Best” badge.',
+    meta: 'Every swipe has a button too. Prefer a grid? Switch the default view in Settings.',
   },
   {
-    label: 'Clean · Review',
-    dot: 'Review',
+    label: 'Ready to delete',
     title: 'Nothing goes anywhere until you say so',
-    body: 'Every deletion ends at a review screen with the exact count and size before anything happens. Photos then move to Recently Deleted, where iOS keeps them for 30 days.',
-    meta: 'You’ll also see an iOS confirmation prompt. Two checks, on purpose.',
+    body: 'Photos you mark wait in Ready to delete, grouped by pile, with the exact count and size. Put any one back with a tap. Then iOS asks you to confirm.',
+    meta: 'Deleted items stay in Recently Deleted in Photos for 30 days. Two checks, on purpose.',
+  },
+  {
+    label: 'Discover',
+    title: 'Find the dogs, the beach, the receipts',
+    body: 'Discover groups your photos by what is in them: Animals, Food and drink, Places and more. Each subject opens its own pile, so you can go through 300 dog photos in one sitting.',
+    meta: 'Tags are worked out on your iPhone by Apple’s Vision framework. Nothing is uploaded.',
   },
   {
     label: 'Sort',
-    dot: 'Sort',
     title: 'Empty the inbox, not just the bin',
-    body: 'Anything that isn’t in an album lands in your Inbox. Sort it with the same swipe, and watch the unsorted count go down. No streaks, no badges, no guilt when you skip a day.',
-    meta: 'Sorting, Inbox and Progress are free forever — they’re not behind the unlock.',
+    body: 'Anything that isn’t in an album lands in your Inbox, month by month. Sort it with the same swipe and watch the count go down. No streaks, no badges, no guilt when you skip a day.',
+    meta: 'Sorting, the Inbox and Progress are free forever. They are not behind the unlock.',
   },
 ];
 
 const TRUST = [
   {
     title: 'Everything happens on your iPhone',
-    body: 'Photos are analysed on-device with Apple’s Vision framework. There are no servers and no accounts — because there’s nowhere to sign in to.',
+    body: 'Photos are analysed on-device with Apple’s Vision framework. There are no servers and no accounts, because there’s nowhere to sign in to.',
     icon: (
       <>
         <rect x="5" y="2" width="14" height="20" rx="3" />
@@ -66,7 +69,7 @@ const TRUST = [
   },
   {
     title: '“Data Not Collected”',
-    body: 'That’s the App Store privacy label the app ships with — the strongest one Apple offers. You can check it before you install.',
+    body: 'That’s the App Store privacy label the app ships with, the strongest one Apple offers. You can check it before you install.',
     icon: (
       <>
         <path d="M12 3 4 6.5v5c0 4.6 3.2 8.6 8 9.5 4.8-.9 8-4.9 8-9.5v-5Z" />
@@ -301,34 +304,35 @@ export function Landing() {
 
       <main>
         <section className={styles.hero}>
-          <div className={styles.heroWash} aria-hidden="true" />
           <div className={styles.wrap}>
-            <p className={`${styles.eyebrow} ${styles.reveal}`} data-reveal>
-              iPhone · On-device · One-time purchase
-            </p>
+            <div className={`${styles.heroPile} ${styles.reveal}`} aria-hidden="true">
+              <span className={styles.heroPrint} />
+              <span className={styles.heroPrint} />
+              <span className={styles.heroPrint} />
+            </div>
             <h1 className={`${styles.heroTitle} ${styles.reveal}`} data-reveal data-delay="1">
               Tidy your camera roll. Keep your photos <em>yours</em>.
             </h1>
             <p className={`${styles.heroSub} ${styles.reveal}`} data-reveal data-delay="2">
-              Photo Cleanup finds duplicates, near-identical shots, blurry photos and old
-              screenshots — all on your iPhone. Nothing is uploaded. Nothing is deleted until you
-              say so.
+              Photo Cleanup finds duplicates, similar shots, blurry photos and old screenshots, all
+              on your iPhone. Nothing is uploaded. Nothing is deleted until you say so.
             </p>
             <div className={`${styles.heroCta} ${styles.reveal}`} data-reveal data-delay="3">
               <a className={`${styles.btn} ${styles.btnPrimary}`} href={MAILTO}>
                 Email me when it’s out
               </a>
-              <a className={`${styles.btn} ${styles.btnGhost}`} href="#tour">
+              <a className={`${styles.btn} ${styles.btnOutline}`} href="#tour">
                 See how it works
               </a>
             </div>
             <p className={`${styles.heroNote} ${styles.reveal}`} data-reveal data-delay="4">
               $6.99 once. No subscription, no account, no ads.
-            </p>  
+            </p>
             <div className={`${styles.heroChips} ${styles.reveal}`} data-reveal data-delay="5">
-              <span className={styles.chip}>No cloud, no servers</span>
-              <span className={styles.chip}>“Data Not Collected” privacy label</span>
-              <span className={styles.chip}>Works with Family Sharing</span>
+              <span className={styles.pill}>For iPhone</span>
+              <span className={styles.pill}>No cloud, no servers</span>
+              <span className={styles.pill}>“Data Not Collected” privacy label</span>
+              <span className={styles.pill}>Works with Family Sharing</span>
             </div>
           </div>
         </section>
@@ -341,7 +345,7 @@ export function Landing() {
                   <div className={styles.deviceNotch} aria-hidden="true" />
                   {SCREENS.map((Screen, i) => (
                     <div
-                      key={STEPS[i].dot}
+                      key={STEPS[i].label}
                       className={`${styles.screen} ${i === active ? styles.isActive : ''}`}
                       aria-hidden="true"
                     >
@@ -354,11 +358,11 @@ export function Landing() {
               <div className={styles.tourDots} role="tablist" aria-label="Jump to a step">
                 {STEPS.map((step, i) => (
                   <button
-                    key={step.dot}
+                    key={step.label}
                     type="button"
                     role="tab"
                     aria-selected={i === active}
-                    aria-label={step.dot}
+                    aria-label={step.label}
                     className={`${styles.tourDot} ${i === active ? styles.isActive : ''}`}
                     onClick={() => goToStep(i)}
                   />
@@ -369,7 +373,7 @@ export function Landing() {
             <div className={styles.tourSteps}>
               {STEPS.map((step, i) => (
                 <article
-                  key={step.dot}
+                  key={step.label}
                   className={`${styles.step} ${styles.reveal}`}
                   data-reveal
                   ref={(el) => {
@@ -390,7 +394,6 @@ export function Landing() {
         <section className={styles.section} id="trust">
           <div className={styles.wrap}>
             <div className={`${styles.sectionHead} ${styles.reveal}`} data-reveal>
-              <p className={styles.eyebrow}>Why it’s built this way</p>
               <h2>Most photo cleaners make money from your worry. This one doesn’t.</h2>
               <p>
                 A one-time price removes the reason to trap you, and on-device processing removes
@@ -432,7 +435,6 @@ export function Landing() {
           <div className={styles.wrap}>
             <div className={styles.price}>
               <div className={`${styles.priceLead} ${styles.reveal}`} data-reveal>
-                <p className={styles.eyebrow}>Price</p>
                 <h2>Try it properly first. Pay once if you keep it.</h2>
                 <ul className={styles.tiers}>
                   <li>
@@ -465,10 +467,13 @@ export function Landing() {
               </div>
 
               <div className={`${styles.priceCard} ${styles.reveal}`} data-reveal data-delay="2">
-                <span className={styles.priceBadge}>No subscription · No trial · No account</span>
+                <span className={styles.pill}>No subscription · No trial · No account</span>
                 <p className={styles.priceValue}>$6.99</p>
-                <p className={styles.priceOnce}>once · yours for life</p>
-                <a className={`${styles.btn} ${styles.priceBtn}`} href={MAILTO}>
+                <p className={styles.priceOnce}>once · €6.99 in the EU · yours for life</p>
+                <a
+                  className={`${styles.btn} ${styles.btnPrimary} ${styles.priceBtn}`}
+                  href={MAILTO}
+                >
                   Email me when it’s out
                 </a>
                 <p className={styles.priceFoot}>
