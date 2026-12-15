@@ -47,7 +47,7 @@ const THIRD_PARTIES = [
     cells: [
       'PostHog, Inc.',
       'Usage statistics and error reports, each only if you agree to it',
-      'Screen and action names and their time, which Moviest widgets you use, the source and rough size of an import, that the app was used that day, roughly how long ago it was installed, the type of an error and where in our code it happened, app and iOS version, device model, language, an ID that is new at every start, and your IP address, which is discarded',
+      'Screen and action names and their time, which Moviest widgets you use, the source and rough size of an import, that the app was used that day, roughly how long ago it was installed, the type of an error and where in our code it happened, app and iOS version, device model, language, an ID that is new at every start, and your IP address, which is not stored with them',
     ],
   },
 ];
@@ -153,8 +153,8 @@ const sections = [
           on servers in the EU. PostHog is a US company, and that agreement allows some processing
           outside the EU, covered by the EU–US Data Privacy Framework and the EU’s Standard
           Contractual Clauses. Like any server, PostHog receives your IP address with each request.
-          The address is discarded and not stored with the data, and we do not use it to work out
-          where you are.
+          The address is not stored with your statistics or error reports, and we do not use it to
+          work out where you are.
         </p>
         <p>
           Statistics and error reports are kept for one year. PostHog deletes expired data in
