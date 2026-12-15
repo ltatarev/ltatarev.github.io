@@ -76,7 +76,7 @@ export const FACTS = [
   {
     key: 'Ads and tracking',
     value:
-      'No ads, no algorithmic feed, and no tracking across apps or websites. Usage statistics are sent only if you agree',
+      'No ads, no algorithmic feed, and no tracking across apps or websites. Usage statistics and error reports are sent only if you agree',
   },
   { key: 'Social features', value: 'None. There is no feed and no follower count' },
   { key: 'Offline', value: 'Your saved library opens with no connection' },
@@ -108,7 +108,7 @@ export const FAQ = [
   },
   {
     q: 'Where is my data kept?',
-    a: 'On your device. Your watchlist, episode progress, ratings and lists stay on your iPhone or iPad and are part of your device backup. There are no ads and no algorithmic feed. Moviest sends usage statistics only if you agree, and never your titles.',
+    a: 'On your device. Your watchlist, episode progress, ratings and lists stay on your iPhone or iPad and are part of your device backup. There are no ads and no algorithmic feed. Moviest sends usage statistics and error reports only if you agree, and never your titles.',
   },
   {
     q: 'Can I import my history from IMDb or Trakt?',

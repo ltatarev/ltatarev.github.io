@@ -46,8 +46,8 @@ const THIRD_PARTIES = [
     key: 'posthog',
     cells: [
       'PostHog, Inc.',
-      'Usage statistics, only if you say yes',
-      'Screen and action names and their time, which Moviest widgets you use, the source and rough size of an import, that the app was used that day, roughly how long ago it was installed, app and iOS version, device model, language, an ID that is new at every start, and your IP address, which is discarded',
+      'Usage statistics and error reports, each only if you agree to it',
+      'Screen and action names and their time, which Moviest widgets you use, the source and rough size of an import, that the app was used that day, roughly how long ago it was installed, the type of an error and where in our code it happened, app and iOS version, device model, language, an ID that is new at every start, and your IP address, which is discarded',
     ],
   },
 ];
@@ -82,7 +82,7 @@ const sections = [
     title: 'What leaves your device',
     body: (
       <>
-        <p>Seven things, and they’re worth being precise about.</p>
+        <p>Eight things, and they’re worth being precise about.</p>
 
         <h3>Catalogue requests</h3>
         <p>
@@ -128,25 +128,42 @@ const sections = [
           groups what happens in one launch. We do not use it to identify you, and it cannot connect
           one launch to the next.
         </p>
+
+        <h3>Error reports, if you turn them on</h3>
         <p>
-          It never includes the titles you save, watch or open, your ratings, reviews, search text,
-          list names, shared lists, the name on your You tab or your payment details.
+          This is a separate choice, and it is off until you turn on{' '}
+          <b>Settings → Share error reports</b>. The app does not ask about it. You can share error
+          reports without usage statistics, or the other way round.
+        </p>
+        <p>
+          If something then goes wrong in the app, such as a rating that could not be saved, the app
+          sends the type of error, when it happened, the part of our code where it happened, and the
+          same app and device details and random ID as above. The text of the error is removed
+          before sending, because it could name a title. We use these reports only to find and fix
+          faults.
+        </p>
+
+        <h3>How we handle both</h3>
+        <p>
+          Neither ever includes the titles you save, watch or open, your ratings, reviews, search
+          text, list names, shared lists, the name on your You tab or your payment details.
         </p>
         <p>
           <b>PostHog, Inc.</b> processes this for us under a data processing agreement and stores it
           on servers in the EU. PostHog is a US company, and that agreement allows some processing
           outside the EU, covered by the EU–US Data Privacy Framework and the EU’s Standard
           Contractual Clauses. Like any server, PostHog receives your IP address with each request.
-          The address is discarded and not stored with the statistics, and we do not use it to work
-          out where you are.
+          The address is discarded and not stored with the data, and we do not use it to work out
+          where you are.
         </p>
         <p>
-          The statistics are kept for one year. PostHog deletes expired data in batches, so it can
-          take some weeks longer. The legal basis is your consent (GDPR Art. 6(1)(a)). You can
-          withdraw it at any time in <b>Settings → Share usage data</b>. That stops the collection,
+          Statistics and error reports are kept for one year. PostHog deletes expired data in
+          batches, so it can take some weeks longer. The legal basis is your consent (GDPR Art.
+          6(1)(a)). You can withdraw it at any time in Settings, with <b>Share usage data</b> for
+          the statistics and <b>Share error reports</b> for the reports. That stops the collection,
           and anything not sent yet is deleted. What was sent before stays until it expires, because
-          we cannot tell which of it is yours. Your answer, with its date and the version of the
-          text you saw, is kept on your phone only.
+          we cannot tell which of it is yours. Your answers, with their dates and the version of the
+          text you saw, are kept on your phone only, also after you change them.
         </p>
         <p>
           We do not use any of this for advertising, profiling or tracking across apps or websites.
@@ -154,10 +171,11 @@ const sections = [
 
         <h3>Crash and diagnostic reports</h3>
         <p>
-          The app ships <b>no crash-reporting SDK</b>. If you have turned on Apple’s own “Share With
-          App Developers” setting, iOS may send us crash logs — device model, OS version and a stack
-          trace, with no identifier that points back to you. That sharing is Apple’s, it is off
-          unless you opted in, and you can turn it off in{' '}
+          The error reports above cover problems the app can recover from. The app does <b>not</b>{' '}
+          capture crashes itself. If you have turned on Apple’s own “Share With App Developers”
+          setting, iOS may send us crash logs — device model, OS version and a stack trace, with no
+          identifier that points back to you. That sharing is Apple’s, it is off unless you opted
+          in, and you can turn it off in{' '}
           <b>Settings → Privacy &amp; Security → Analytics &amp; Improvements</b>.
         </p>
 
@@ -225,9 +243,9 @@ const sections = [
       <>
         <p>
           We hold no account and no copy of your library, so there’s nothing of yours on our side to
-          access, correct or export. Usage statistics carry no name and no lasting ID, so we cannot
-          find the ones that came from you. You can stop them at any time in Settings. You can act
-          on everything else yourself:
+          access, correct or export. Usage statistics and error reports carry no name and no lasting
+          ID, so we cannot find the ones that came from you. You can stop them at any time in
+          Settings. You can act on everything else yourself:
         </p>
         <ul>
           <li>
@@ -255,7 +273,8 @@ const sections = [
     body: (
       <p>
         Moviest isn’t directed at children under 16 and we don’t knowingly collect anything from
-        them. The app has no accounts, and usage statistics are sent only after a yes.
+        them. The app has no accounts, and usage statistics and error reports are each sent only
+        after a yes.
       </p>
     ),
   },
@@ -295,7 +314,7 @@ export default function PrivacyPolicyPage() {
             on your phone
           </>
         }
-        lede="Moviest has no accounts and no server holding your library. Your watchlist, ratings, reviews and lists stay on your device or in your own iCloud. If you choose to share usage data, limited information about how you use the app goes to our analytics provider."
+        lede="Moviest has no accounts and no server holding your library. Your watchlist, ratings, reviews and lists stay on your device or in your own iCloud. If you choose to share usage data or error reports, limited information about how you use the app or about errors in it goes to our analytics provider."
         lastUpdated="15 December 2026"
         shortVersion={
           <ul>
@@ -311,12 +330,14 @@ export default function PrivacyPolicyPage() {
               your name or your library.
             </li>
             <li>
-              If you say yes, the app shares limited usage statistics to help us improve it. They
-              never include your titles, ratings or searches. This is off until you agree.
+              If you say yes, the app shares limited usage statistics to help us improve it. Error
+              reports are a separate choice in Settings. Neither includes your titles, ratings or
+              searches, and both are off until you agree.
             </li>
             <li>
               We never sell your data or share it for advertising. There are no ads. Usage
-              statistics, if you share them, are processed by PostHog on our behalf.
+              statistics and error reports, if you share them, are processed by PostHog on our
+              behalf.
             </li>
             <li>Delete the app and the data goes with it.</li>
           </ul>
