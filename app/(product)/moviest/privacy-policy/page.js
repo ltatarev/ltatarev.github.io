@@ -1,6 +1,6 @@
 import { JsonLd } from '../JsonLd';
 import { breadcrumbJsonLd } from '../facts';
-import { EMAIL, Fill, LegalDoc, Table } from '../LegalDoc';
+import { EMAIL, LegalDoc, Table } from '../LegalDoc';
 
 const TITLE = 'Privacy — Moviest';
 const DESCRIPTION = 'What Moviest stores, what leaves your phone, and what it never collects.';
@@ -23,7 +23,7 @@ const THIRD_PARTIES = [
     cells: [
       'TMDB',
       'Film and show catalogue, artwork',
-      'The title being looked up, region, and the proxy’s IP',
+      'What you search for or open, your region, and your IP address',
     ],
   },
   {
@@ -32,11 +32,15 @@ const THIRD_PARTIES = [
   },
   {
     key: 'apple',
-    cells: ['Apple', 'Distribution and crash sharing', 'Whatever Apple’s own terms cover'],
+    cells: [
+      'Apple',
+      'Distribution, crash sharing and iCloud',
+      'Whatever Apple’s own terms cover, and what you sync or share through iCloud',
+    ],
   },
   {
-    key: 'host',
-    cells: [<Fill key="h">Host</Fill>, 'Serving the API proxy', 'Request logs as described above'],
+    key: 'youtube',
+    cells: ['YouTube (Google)', 'Trailers', 'The video you play and your IP address'],
   },
 ];
 
@@ -57,8 +61,9 @@ const sections = [
           <li>A cache of artwork and title details so screens open without a connection</li>
         </ul>
         <p>
-          None of it is uploaded. It is included in your device’s own backup (iCloud or an encrypted
-          local backup) if you have backups turned on, because it’s part of the app’s storage — that
+          None of it is sent to us. It leaves your phone only through your own iCloud, as described
+          below. It is also included in your device’s own backup (iCloud or an encrypted local
+          backup) if you have backups turned on, because it’s part of the app’s storage — that
           backup is governed by Apple’s terms, not ours.
         </p>
       </>
@@ -69,16 +74,31 @@ const sections = [
     title: 'What leaves your device',
     body: (
       <>
-        <p>Four things, and they’re worth being precise about.</p>
+        <p>Six things, and they’re worth being precise about.</p>
 
         <h3>Catalogue requests</h3>
         <p>
-          To show you a poster, a cast list or a return date, the app requests it from our proxy,
-          which passes it to <b>TMDB</b>. Each request carries the title or person being looked up
-          and your chosen region. It does not carry your name, an account, an advertising identifier
-          or your library. Our proxy keeps standard short-lived server logs — IP address, timestamp,
-          path — used to keep the service running and stop abuse, and kept for <Fill>N days</Fill>{' '}
-          before deletion.
+          To show you a poster, a cast list or a return date, the app requests it directly from{' '}
+          <b>TMDB</b>. Each request carries what you search for or open, and your chosen region. It
+          does not carry your name, an account, an advertising identifier or your library. Like any
+          website you visit, TMDB sees your IP address, and its own privacy policy covers what it
+          does with it. We have no server in between and see none of these requests.
+        </p>
+
+        <h3>Trailers</h3>
+        <p>
+          Trailers play in YouTube’s embedded player. When you open one, YouTube receives your IP
+          address and the video you play, under Google’s privacy policy. Nothing is sent to YouTube
+          until you open a trailer.
+        </p>
+
+        <h3>iCloud</h3>
+        <p>
+          If you start or join a <b>Watch together</b> list, that list syncs through Apple’s iCloud.
+          Its members see its titles, the name from your You tab, your rating, whether you have seen
+          each title, and how far you have got in its shows. If you turn on library sync, your
+          library is kept in your own iCloud so your other devices have it. We cannot read either of
+          them.
         </p>
 
         <h3>Crash and diagnostic reports</h3>
@@ -170,10 +190,9 @@ const sections = [
         </ul>
         <p>
           The publisher is based in Germany, so the GDPR applies. The data controller is{' '}
-          <b>Lucija Tatarević</b>. If you’re in the EU or UK and want to make a request about the
-          proxy’s server logs, write to the address below. If you believe personal data has been
-          processed unlawfully, you may complain to a supervisory authority in your country of
-          residence.
+          <b>Lucija Tatarević</b>. To make a data-protection request, write to the address below. If
+          you believe personal data has been processed unlawfully, you may complain to a supervisory
+          authority in your country of residence.
         </p>
       </>
     ),
@@ -225,18 +244,19 @@ export default function PrivacyPolicyPage() {
           </>
         }
         lede="Moviest has no accounts and no server holding your library. This page says exactly what the app stores, the few things that leave your phone, and what it never collects."
-        lastUpdated="28 October 2026"
+        lastUpdated="15 December 2026"
         shortVersion={
           <ul>
             <li>
               There’s <b>no account</b>, so there’s nothing to sign up with and nothing to leak.
             </li>
             <li>
-              Your watchlist, ratings, reviews and lists are stored <b>on your device only</b>.
+              Your watchlist, ratings, reviews and lists are stored <b>on your device</b>, and in
+              your own iCloud if you sync or share them.
             </li>
             <li>
-              The app asks a catalogue server for film and show data. Those requests carry a title
-              ID, not who you are.
+              The app asks TMDB for film and show data. Those requests carry what you look up, not
+              your name or your library.
             </li>
             <li>Nothing is sold, shared or used for advertising. There are no ads.</li>
             <li>Delete the app and the data goes with it.</li>
