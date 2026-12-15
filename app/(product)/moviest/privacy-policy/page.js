@@ -3,7 +3,7 @@ import { breadcrumbJsonLd } from '../facts';
 import { EMAIL, LegalDoc, Table } from '../LegalDoc';
 
 const TITLE = 'Privacy — Moviest';
-const DESCRIPTION = 'What Moviest stores, what leaves your phone, and what it never collects.';
+const DESCRIPTION = 'What Moviest stores, what leaves your phone, and what it doesn’t collect.';
 
 export const metadata = {
   title: TITLE,
@@ -42,6 +42,14 @@ const THIRD_PARTIES = [
     key: 'youtube',
     cells: ['YouTube (Google)', 'Trailers', 'The video you play and your IP address'],
   },
+  {
+    key: 'posthog',
+    cells: [
+      'PostHog, Inc.',
+      'Usage statistics, only if you say yes',
+      'Screen and action names and their time, which Moviest widgets you use, the source and rough size of an import, that the app was used that day, roughly how long ago it was installed, app and iOS version, device model, language, an ID that is new at every start, and your IP address, which is discarded',
+    ],
+  },
 ];
 
 const sections = [
@@ -61,9 +69,9 @@ const sections = [
           <li>A cache of artwork and title details so screens open without a connection</li>
         </ul>
         <p>
-          None of it is sent to us. It leaves your phone only through your own iCloud, as described
-          below. It is also included in your device’s own backup (iCloud or an encrypted local
-          backup) if you have backups turned on, because it’s part of the app’s storage — that
+          None of it is sent to us. Your library leaves your phone only through your own iCloud, as
+          described below. It is also included in your device’s own backup (iCloud or an encrypted
+          local backup) if you have backups turned on, because it’s part of the app’s storage — that
           backup is governed by Apple’s terms, not ours.
         </p>
       </>
@@ -74,7 +82,7 @@ const sections = [
     title: 'What leaves your device',
     body: (
       <>
-        <p>Six things, and they’re worth being precise about.</p>
+        <p>Seven things, and they’re worth being precise about.</p>
 
         <h3>Catalogue requests</h3>
         <p>
@@ -101,12 +109,55 @@ const sections = [
           them.
         </p>
 
+        <h3>Usage statistics, if you say yes</h3>
+        <p>
+          The app asks once whether you want to share how you use Moviest, so we can see which
+          screens and features help and which do not.{' '}
+          <b>Nothing is collected for this unless you choose “Share usage data”.</b> The app works
+          the same if you say no.
+        </p>
+        <p>
+          If you agree, the app sends the names of the screens you open and of some actions, such as
+          saving a title or opening the Plus page, and when they happened. It also sends which
+          Moviest widgets you have added and, if you import a library, where it came from and its
+          rough size, such as “6 to 20 titles”. Once a day it sends that the app was used, whether
+          that is the first time this week or this month, and roughly how long ago you installed it.
+          For that, your phone remembers the last day it was counted, until you turn this off. With
+          all of this go the app version, the iOS version, the device model, the device language and
+          a random ID. The ID is new every time the app starts and is never stored on your phone. It
+          groups what happens in one launch. We do not use it to identify you, and it cannot connect
+          one launch to the next.
+        </p>
+        <p>
+          It never includes the titles you save, watch or open, your ratings, reviews, search text,
+          list names, shared lists, the name on your You tab or your payment details.
+        </p>
+        <p>
+          <b>PostHog, Inc.</b> processes this for us under a data processing agreement and stores it
+          on servers in the EU. PostHog is a US company, and that agreement allows some processing
+          outside the EU, covered by the EU–US Data Privacy Framework and the EU’s Standard
+          Contractual Clauses. Like any server, PostHog receives your IP address with each request.
+          The address is discarded and not stored with the statistics, and we do not use it to work
+          out where you are.
+        </p>
+        <p>
+          The statistics are kept for one year. PostHog deletes expired data in batches, so it can
+          take some weeks longer. The legal basis is your consent (GDPR Art. 6(1)(a)). You can
+          withdraw it at any time in <b>Settings → Share usage data</b>. That stops the collection,
+          and anything not sent yet is deleted. What was sent before stays until it expires, because
+          we cannot tell which of it is yours. Your answer, with its date and the version of the
+          text you saw, is kept on your phone only.
+        </p>
+        <p>
+          We do not use any of this for advertising, profiling or tracking across apps or websites.
+        </p>
+
         <h3>Crash and diagnostic reports</h3>
         <p>
-          The app ships <b>no crash-reporting or analytics SDK</b>. If you have turned on Apple’s
-          own “Share With App Developers” setting, iOS may send us crash logs — device model, OS
-          version and a stack trace, with no identifier that points back to you. That sharing is
-          Apple’s, it is off unless you opted in, and you can turn it off in{' '}
+          The app ships <b>no crash-reporting SDK</b>. If you have turned on Apple’s own “Share With
+          App Developers” setting, iOS may send us crash logs — device model, OS version and a stack
+          trace, with no identifier that points back to you. That sharing is Apple’s, it is off
+          unless you opted in, and you can turn it off in{' '}
           <b>Settings → Privacy &amp; Security → Analytics &amp; Improvements</b>.
         </p>
 
@@ -130,7 +181,7 @@ const sections = [
   },
   {
     id: 'never',
-    title: 'What we never collect',
+    title: 'What we don’t collect',
     body: (
       <ul>
         <li>Your name, email address or phone number, unless you email us yourself</li>
@@ -173,9 +224,10 @@ const sections = [
     body: (
       <>
         <p>
-          Because we hold no personal data about you, most data-protection requests have a short
-          answer: there’s nothing on our side to access, correct or export. You can act on
-          everything yourself:
+          We hold no account and no copy of your library, so there’s nothing of yours on our side to
+          access, correct or export. Usage statistics carry no name and no lasting ID, so we cannot
+          find the ones that came from you. You can stop them at any time in Settings. You can act
+          on everything else yourself:
         </p>
         <ul>
           <li>
@@ -203,8 +255,7 @@ const sections = [
     body: (
       <p>
         Moviest isn’t directed at children under 16 and we don’t knowingly collect anything from
-        them. Since the app collects no personal data from anyone, there’s nothing on file to
-        remove.
+        them. The app has no accounts, and usage statistics are sent only after a yes.
       </p>
     ),
   },
@@ -214,7 +265,8 @@ const sections = [
     body: (
       <p>
         If this policy changes in a way that affects what the app collects, the date at the top
-        changes and the app shows a notice on next launch.
+        changes and the app shows a notice on next launch. If the change needs your consent, the app
+        does not start the new collection until you agree.
       </p>
     ),
   },
@@ -238,12 +290,12 @@ export default function PrivacyPolicyPage() {
         key="privacy-policy"
         title={
           <>
-            What stays on
+            Your library stays
             <br />
-            your phone
+            on your phone
           </>
         }
-        lede="Moviest has no accounts and no server holding your library. This page says exactly what the app stores, the few things that leave your phone, and what it never collects."
+        lede="Moviest has no accounts and no server holding your library. Your watchlist, ratings, reviews and lists stay on your device or in your own iCloud. If you choose to share usage data, limited information about how you use the app goes to our analytics provider."
         lastUpdated="15 December 2026"
         shortVersion={
           <ul>
@@ -258,7 +310,14 @@ export default function PrivacyPolicyPage() {
               The app asks TMDB for film and show data. Those requests carry what you look up, not
               your name or your library.
             </li>
-            <li>Nothing is sold, shared or used for advertising. There are no ads.</li>
+            <li>
+              If you say yes, the app shares limited usage statistics to help us improve it. They
+              never include your titles, ratings or searches. This is off until you agree.
+            </li>
+            <li>
+              We never sell your data or share it for advertising. There are no ads. Usage
+              statistics, if you share them, are processed by PostHog on our behalf.
+            </li>
             <li>Delete the app and the data goes with it.</li>
           </ul>
         }

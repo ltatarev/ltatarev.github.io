@@ -18,8 +18,8 @@ export const DEVELOPER = 'Lucija Tatarević';
 export const GITHUB = 'https://github.com/ltatarev';
 
 // Change both when a fact on this page changes.
-export const UPDATED = '24 November 2026';
-export const UPDATED_ISO = '2026-11-24';
+export const UPDATED = '15 December 2026';
+export const UPDATED_ISO = '2026-12-15';
 
 // The day the claims about other apps on the compare page were last checked. Change
 // it only after you check those apps again, not when a Moviest fact changes.
@@ -31,7 +31,7 @@ export const WEBAPP_HOST = 'the-moviest.vercel.app';
 export const WEBAPP = `https://${WEBAPP_HOST}/`;
 
 export const SUMMARY =
-  'Moviest is a free film and TV tracker for iPhone and iPad. It keeps films and shows in one watchlist, tracks every episode, shows return dates, and lets you rate what you watch and see where to stream it. No account, no ads, no tracking.';
+  'Moviest is a free film and TV tracker for iPhone and iPad. It keeps films and shows in one watchlist, tracks every episode, shows return dates, and lets you rate what you watch and see where to stream it. No account, no ads, and your library stays yours.';
 
 export const PLUS_FEATURES = ['Smart lists that fill themselves', 'More home screen widgets'];
 
@@ -73,7 +73,11 @@ export const FACTS = [
   },
   { key: 'Account', value: 'None. There is no sign-up and no login' },
   { key: 'Where data is kept', value: 'On your device. It is included in your device backup' },
-  { key: 'Ads and tracking', value: 'No ads, no tracking, no algorithmic feed' },
+  {
+    key: 'Ads and tracking',
+    value:
+      'No ads, no algorithmic feed, and no tracking across apps or websites. Usage statistics are sent only if you agree',
+  },
   { key: 'Social features', value: 'None. There is no feed and no follower count' },
   { key: 'Offline', value: 'Your saved library opens with no connection' },
   { key: 'Import', value: 'IMDb (CSV export) and Trakt (JSON export)', link: '/moviest/import/' },
@@ -104,7 +108,7 @@ export const FAQ = [
   },
   {
     q: 'Where is my data kept?',
-    a: 'On your device. Your watchlist, episode progress, ratings and lists stay on your iPhone or iPad and are part of your device backup. There are no ads, no tracking and no algorithmic feed.',
+    a: 'On your device. Your watchlist, episode progress, ratings and lists stay on your iPhone or iPad and are part of your device backup. There are no ads and no algorithmic feed. Moviest sends usage statistics only if you agree, and never your titles.',
   },
   {
     q: 'Can I import my history from IMDb or Trakt?',
