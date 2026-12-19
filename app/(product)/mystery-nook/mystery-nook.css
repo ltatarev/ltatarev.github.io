@@ -1,0 +1,162 @@
+/* Design tokens for the Mystery Nook pages, from the app's DESIGN.md (Mystery Nook,
+   code name Marginalia): the paper theme, the Ink theme under prefers-color-scheme,
+   and the night colours sampled from the nook picture so the hero has no edge.
+
+   A self-contained design system living alongside the site's own (app/globals.css)
+   and the other products'. Next ships a route's CSS per segment, so this segment gets
+   this and nothing else; see lib/routes.js and app/(product)/layout.js for why every
+   link out of here loads a fresh page.
+
+   The typefaces come from next/font in this segment's layout, as custom properties on
+   a wrapper element rather than on :root. So the stacks that depend on them, and the
+   body text styles, are on .root in shell.module.css instead of here. */
+
+:root {
+  /* Paper theme */
+  --page: #f6f0e6;
+  --surface: #fbf7ef;
+  --surface-muted: #ede3d3;
+  --card: #fffdf8;
+  --hairline: #e3d9c6;
+  --text: #2b2340;
+  --text-2: #5e566b;
+  --accent: #b5452f;
+  --accent-pressed: #9a3a27;
+  --on-accent: #fffbf4;
+  --accent-soft: #f1dcd3;
+  --info: #3f5f7f;
+  --shadow: 43, 35, 64;
+
+  /* Night: sampled from the nook picture, so the picture has no edge */
+  --night: #291c2e;
+  --night-2: #33243a;
+  --on-night: #fbf3e4;
+  --on-night-2: #d2c5d6;
+  --lamp: #e8a44e;
+
+  /* Cloth */
+  --cloth-moss: #4b5a3a;
+  --cloth-plum: #5a3b57;
+  --cloth-terracotta: #a8412c;
+  --on-cloth: #f7ebd0;
+
+  /* Board */
+  --room-border: #2b2340;
+  --cell-line: #d9cdb8;
+  --token: #2b2340;
+  --on-token: #fffbf4;
+  --mark: #4a4258;
+  --ring: #8f5b00;
+  --ring-fill: #fbda7e;
+  --room-P: #f3e6d3;
+  --room-G: #e6ebdd;
+  --room-L: #e9e1ee;
+  --room-K: #f4ddd5;
+  --furn-filter: none;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+/* Ink, for a phone set to dark. The look switch on the page overrides the board
+   tokens on its own stage, so it keeps working in either scheme. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1c1826;
+    --surface: #231e30;
+    --surface-muted: #2a2438;
+    --card: #2a2438;
+    --hairline: #3a3349;
+    --text: #f3ede2;
+    --text-2: #a9a1b8;
+    --accent: #e58a6e;
+    --accent-pressed: #d0735a;
+    --on-accent: #1c1826;
+    --accent-soft: #3b2a2e;
+    --info: #8fb4d9;
+    --shadow: 0, 0, 0;
+    --night: #17121c;
+    --night-2: #231c2b;
+    --room-border: #f3ede2;
+    --cell-line: #3a3349;
+    --token: #f3ede2;
+    --on-token: #1c1826;
+    --mark: #c9c1d6;
+    --ring: #f2c14e;
+    --ring-fill: #5a4618;
+    --room-P: #2e2735;
+    --room-G: #26302c;
+    --room-L: #2c2838;
+    --room-K: #33282a;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--hairline) var(--page);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+}
+::selection {
+  background: var(--ring-fill);
+  color: #2b2340;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
