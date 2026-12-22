@@ -1,13 +1,15 @@
 import { EMAIL } from '../appstore';
-import { UPDATED } from '../facts';
 import { LegalDoc } from '../LegalDoc';
 
 // DRAFT before launch. Every line that the ads ticket (017) leaves open is written the
 // cautious way and marked TODO(Lu).
 
+// This page keeps its own date, so a change here does not re-date the terms or the facts.
+const UPDATED = '22 December 2026';
+
 const TITLE = 'Mystery Nook privacy policy';
 const DESCRIPTION =
-  'What Mystery Nook keeps, what it shares, and how ads work: no account, progress stays on your device, and ads only appear when you ask for a free hint.';
+  'What Mystery Nook keeps, what it shares, and how ads work: no account, progress stays on your device and in your own iCloud, and ads only appear when you ask for a free hint.';
 
 export const metadata = {
   title: TITLE,
@@ -59,11 +61,19 @@ const sections = [
     id: 'device',
     title: 'Your progress stays with you',
     body: (
-      <p>
-        Your progress, your settings and the books you own are saved on your device. If iCloud is
-        on, they are also saved in your own iCloud, so they follow you to a new phone. I cannot read
-        your iCloud data.
-      </p>
+      <>
+        <p>Your progress, your settings and the books you own are saved on your device.</p>
+        <p>
+          If iCloud is on, Mystery Nook also saves your progress in your own iCloud account, so it
+          is on all your devices: solved cases, stamps, saved boards, your settings, and the text
+          you type yourself, which is your notes and your profile name.
+        </p>
+        <p>
+          This data is in your private iCloud storage. I cannot see it, and it is never sent to me.
+          You can delete it in Settings on your iPhone, under your Apple Account, iCloud, Manage
+          Storage.
+        </p>
+      </>
     ),
   },
   {
