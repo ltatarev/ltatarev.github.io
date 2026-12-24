@@ -5,7 +5,7 @@ import { LegalDoc } from '../LegalDoc';
 // cautious way and marked TODO(Lu).
 
 // This page keeps its own date, so a change here does not re-date the terms or the facts.
-const UPDATED = '22 December 2026';
+const UPDATED = '24 December 2026';
 
 const TITLE = 'Mystery Nook privacy policy';
 const DESCRIPTION =
@@ -32,7 +32,10 @@ const summary = (
       Ads are optional. An ad plays only after you ask for a free hint and confirm. If you buy a
       library card, you see no ads.
     </p>
-    <p>The app does not track you across other apps. Analytics are off until you turn them on.</p>
+    <p>
+      The app does not track you across other apps. It shares play data with me only if you say yes,
+      and never your name or your notes.
+    </p>
   </>
 );
 
@@ -129,13 +132,58 @@ const sections = [
   },
   {
     id: 'analytics',
-    title: 'Analytics',
+    title: 'Play data, if you say yes',
     body: (
-      <p>
-        Analytics are optional and off until you turn them on. If you turn them on, the app sends a
-        few usage events about how the app is used, so I can improve it. These events are not used
-        for advertising, and they do not include any advertising identifier.
-      </p>
+      <>
+        <p>
+          The app asks once whether you want to share how you play, so I can see where cases are too
+          hard and where players stop. <b>Nothing is sent for this unless you say yes.</b> The app
+          works the same if you say no.
+        </p>
+        <p>If you say yes, the app sends:</p>
+        <ul>
+          <li>when you open the app, and which cases and lessons you start, solve or skip</li>
+          <li>for a solved case, the time it took and how many hints, undos and mistakes it had</li>
+          <li>which level of cases you choose</li>
+          <li>
+            when the app offers you a chapter or a book, what you choose, and how a chapter was
+            opened (an ad or a library card)
+          </li>
+          <li>
+            the app version, how the app was installed (App Store or TestFlight), the iOS version,
+            the device model and the language
+          </li>
+          <li>a random ID, and another one that groups what happens in one visit</li>
+        </ul>
+        <p>
+          It never sends your name, your profile name, your notes, your payment details or an
+          advertising identifier. I do not use play data for advertising, and I do not try to find
+          out who you are.
+        </p>
+        <p>
+          The random ID is made after you say yes and stays on your device, so that I can see, for
+          example, how many players finish a chapter. It is not made from your device or your Apple
+          Account. If you turn sharing off, the app stops at once, deletes the ID and anything not
+          sent yet, and a later yes gets a new ID.
+        </p>
+        <p>
+          <b>PostHog, Inc.</b> processes play data for me and stores it on servers in the EU.
+          PostHog is a US company, and its data processing agreement allows some processing outside
+          the EU, covered by the EU–US Data Privacy Framework and the EU’s Standard Contractual
+          Clauses. Like any server, PostHog receives your IP address with each request. The app asks
+          PostHog not to work out your location from it.
+        </p>
+        {/* TODO(Lu): confirm before launch. Sign PostHog's DPA, turn on "Discard client IP data" in
+            the project (then this can say the address is not stored), and check the retention time
+            of the plan against the next paragraph. */}
+        <p>
+          Play data is kept for one year. PostHog deletes old data in batches, so it can take some
+          weeks longer. The legal basis is your consent (GDPR Art. 6(1)(a)). You can take it back at
+          any time in the app, under <b>Settings, Share play data</b>. What was sent before stays
+          until it expires, because after the ID is deleted I cannot tell which of it is yours. Your
+          answers, with their dates, are kept on your device only.
+        </p>
+      </>
     ),
   },
   {
