@@ -43,7 +43,7 @@ export const CASE = {
     },
   ],
   solution: { mabel: [1, 2], felix: [2, 3], agnes: [0, 0] },
-  item: { r: 3, c: 1, object: 'scone' },
+  item: { r: 3, c: 1, object: 'muffin' },
   culprit: 'agnes',
   // The order a hint walks the case in, and what it says for each step.
   hints: {

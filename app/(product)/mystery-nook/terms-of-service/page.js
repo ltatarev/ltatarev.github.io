@@ -67,14 +67,19 @@ const sections = [
     body: (
       <>
         <p>
-          Books and library cards are one-time purchases. There is no subscription. Apple takes the
-          payment through the App Store.
+          Paid books, library cards and hint packs are one-time purchases. There is no subscription.
+          Apple takes the payment through the App Store.
         </p>
         <p>
-          You can restore your purchases on a new device with the same Apple Account. Family Sharing
-          shares purchases with your family where Apple allows it.
+          You can restore your books and cards on a new device with the same Apple Account. Family
+          Sharing shares books and cards with your family where Apple allows it. Hints are saved in
+          your iCloud and are not shared with your family.
         </p>
         <p>Hints that you buy do not expire.</p>
+        <p>
+          A Librarian card includes every paid book that is in the Shop on the day you buy the card.
+          It does not include books that come out later.
+        </p>
       </>
     ),
   },
@@ -93,13 +98,20 @@ const sections = [
   },
   {
     id: 'free-hints',
-    title: 'Free hints from ads',
+    title: 'Free books and ads',
     body: (
-      <p>
-        You can watch an ad to get free hints. An ad is not always available. It can depend on your
-        connection, your region, and a daily limit. I cannot promise that a free hint is ready every
-        time you ask.
-      </p>
+      <>
+        <p>
+          The first cases of each book are open to every player. In a free book, a short ad then
+          opens the next chapter. A chapter that you opened stays open. If you own a library card,
+          every chapter of the free books is open and the app shows no ads.
+        </p>
+        <p>
+          You can also watch an ad to get free hints. An ad is not always available. It can depend
+          on your connection, your region, and a daily limit. I cannot promise that a free hint is
+          ready every time you ask.
+        </p>
+      </>
     ),
   },
   {

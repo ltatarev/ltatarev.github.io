@@ -23,7 +23,7 @@ function Cta() {
             height="52"
           />
         </a>
-        <span className={styles.ctaNote}>For iPhone. Free to start.</span>
+        <span className={styles.ctaNote}>For iPhone and iPad. Free to start.</span>
       </div>
     );
   }
@@ -109,7 +109,7 @@ export function Landing() {
             </p>
             <Cta />
             <p className={styles.heroNote}>
-              psst. the scone didn’t vanish on its own.{' '}
+              psst. the muffin didn’t vanish on its own.{' '}
               <a href="#case">Solve the first case here.</a>
             </p>
           </div>
@@ -123,10 +123,10 @@ export function Landing() {
             <div className={styles.sheet}>
               <div className={styles.sheetHead}>
                 <h2 id="case-title">A Quiet Tea</h2>
-                <p className={styles.sheetMeta}>The Missing Scone, case 1</p>
+                <p className={styles.sheetMeta}>The Missing Muffin, case 1</p>
               </div>
               <p className={styles.sheetIntro}>
-                Tea is at four, but the scone has gone. Mabel, Felix and Agnes were all in the
+                Tea is at four, but the muffin has gone. Mabel, Felix and Agnes were all in the
                 house.
               </p>
               <PlayableCase />
@@ -187,8 +187,8 @@ export function Landing() {
                 Each genre is a book. Each case is a short chapter.
               </h2>
               <p>
-                Start in the village with a missing scone. Go down the cellar stairs of Hollow Manor
-                on a stormy night. Then read the old tales again, with a plain clue under each
+                Start in the village with a missing muffin. Go down the cellar stairs of Hollow
+                Manor on a stormy night. Then read the old tales again, with a plain clue under each
                 rhyme.
               </p>
               <p>A case takes a few minutes. A daily case waits for you each morning.</p>
@@ -206,7 +206,7 @@ export function Landing() {
                   loading="lazy"
                   decoding="async"
                 />
-                <h3>The Missing Scone</h3>
+                <h3>The Missing Muffin</h3>
                 <p>A village casebook</p>
               </article>
               <article className={`${styles.book} ${styles.clothPlum}`} role="listitem">
@@ -325,7 +325,7 @@ export function Landing() {
               </dl>
               <p>
                 Large text, a clean board with initials, and a timer that is off until you ask for
-                it. In English and 10 more languages.
+                it. In English and 11 more languages.
               </p>
             </div>
           </div>
@@ -342,9 +342,12 @@ export function Landing() {
               Free to start. Pay one time if you want more.
             </h2>
             <ul className={styles.priceFacts}>
-              <li>The daily case and The Missing Scone are free forever.</li>
-              <li>More books are one-time purchases. There is no subscription.</li>
-              <li>An ad plays only when you ask for a free hint. No ad interrupts a case.</li>
+              <li>The daily case is free forever. So are the first 25 cases of each free book.</li>
+              <li>
+                After that, a short ad opens the next chapter. Paid books and library cards are
+                one-time purchases. There is no subscription.
+              </li>
+              <li>An ad plays only when you ask for one. No ad interrupts a case.</li>
             </ul>
             <Cta />
           </div>

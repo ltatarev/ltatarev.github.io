@@ -145,7 +145,7 @@ export function PlayableCase() {
     const room = K.roomNames[K.rooms[r][c]].toLowerCase();
     let what = f ? f.object : 'empty';
     if (who) what = suspectById(who).name;
-    else if (done && K.item.r === r && K.item.c === c) what = 'the scone';
+    else if (done && K.item.r === r && K.item.c === c) what = 'the muffin';
     else if (!f && !done && Object.values(placed).some((p) => p[0] === r || p[1] === c)) {
       // Auto-cross: the row and column of a placed suspect are ruled out.
       what = 'crossed out';
@@ -304,7 +304,7 @@ export function PlayableCase() {
             decoding="async"
           />
           <div>
-            <h3>Agnes took the scone.</h3>
+            <h3>Agnes took the muffin.</h3>
             <p>She was too shy to ask for a second one.</p>
             <p className={styles.revealRule}>
               The last free square holds the missing item. Whoever is alone with it in its room took

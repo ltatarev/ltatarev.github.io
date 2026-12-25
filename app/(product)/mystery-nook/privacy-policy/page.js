@@ -1,15 +1,15 @@
 import { EMAIL } from '../appstore';
 import { LegalDoc } from '../LegalDoc';
 
-// DRAFT before launch. Every line that the ads ticket (017) leaves open is written the
-// cautious way and marked TODO(Lu).
+// Matches the app at its first release (ads ticket 017, play data ticket 060). A line that
+// only Lu can confirm is marked TODO(Lu).
 
 // This page keeps its own date, so a change here does not re-date the terms or the facts.
-const UPDATED = '24 December 2026';
+const UPDATED = '25 December 2026';
 
 const TITLE = 'Mystery Nook privacy policy';
 const DESCRIPTION =
-  'What Mystery Nook keeps, what it shares, and how ads work: no account, progress stays on your device and in your own iCloud, and ads only appear when you ask for a free hint.';
+  'What Mystery Nook keeps, what it shares, and how ads work: no account, progress stays on your device and in your own iCloud, and an ad plays only when you ask for one.';
 
 export const metadata = {
   title: TITLE,
@@ -26,11 +26,11 @@ export const metadata = {
 const summary = (
   <>
     <p>
-      There is no account. Your progress stays on your iPhone, and in your own iCloud if you use it.
+      There is no account. Your progress stays on your device, and in your own iCloud if you use it.
     </p>
     <p>
-      Ads are optional. An ad plays only after you ask for a free hint and confirm. If you buy a
-      library card, you see no ads.
+      An ad plays only after you ask for one and confirm: for free hints, or to open the next
+      chapter of a free book. If you buy a library card, you see no ads.
     </p>
     <p>
       The app does not track you across other apps. It shares play data with me only if you say yes,
@@ -45,8 +45,9 @@ const sections = [
     title: 'Who we are',
     body: (
       <p>
-        Mystery Nook is made by <b>Lucija Tatarević</b>, an individual. In this policy, “I” means
-        her. You can write to me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        Mystery Nook is made by <b>Lucija Tatarević</b>, an individual in Croatia. In this policy,
+        “I” means her. I am the controller of the data that this policy describes. You can write to
+        me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
     ),
   },
@@ -73,8 +74,8 @@ const sections = [
         </p>
         <p>
           This data is in your private iCloud storage. I cannot see it, and it is never sent to me.
-          You can delete it in Settings on your iPhone, under your Apple Account, iCloud, Manage
-          Storage.
+          You can delete it in the Settings app of your device, under your Apple Account, iCloud,
+          Manage Storage.
         </p>
       </>
     ),
@@ -84,8 +85,9 @@ const sections = [
     title: 'Purchases',
     body: (
       <p>
-        Purchases go through Apple’s App Store. Apple takes the payment. I do not get your card
-        details.
+        Purchases go through Apple’s App Store. Apple takes the payment. I do not get your name or
+        your card details. The app keeps on your device, and in your iCloud, which books, cards and
+        hints you have.
       </p>
     ),
   },
@@ -95,25 +97,20 @@ const sections = [
     body: (
       <>
         <p>
-          Mystery Nook shows rewarded ads only. An ad plays only after you ask for a free hint and
-          confirm. No ad interrupts a case.
+          Mystery Nook shows rewarded ads only. An ad plays only after you ask for it and confirm.
+          There are two places: an ad for free hints, and an ad that opens the next chapter of a
+          free book after its first 25 cases. No ad interrupts a case.
         </p>
         <p>
-          Ads are served by Google AdMob. Before your first ad, a consent message from Google
-          (called UMP) appears where the law requires it. You can change your choice at any time in
-          Settings, under Privacy choices.
+          Ads are served by <b>Google AdMob</b> (Google Ireland Limited for players in Europe). The
+          app does not start Google’s ad software until you ask for your first ad. If you own a
+          library card, it never starts.
         </p>
-        {/* TODO(Lu): confirm before launch. The ticket says to show the Privacy choices row only
-            when Google reports it as required; check the wording matches what ships. */}
         <p>
-          The app does not ask for tracking permission. It shows no tracking prompt, so the
-          advertising identifier is not used to track you across other apps and websites.
-        </p>
-        {/* TODO(Lu): confirm before launch. No ATT at launch; the ticket says to look again after
-            3 months of data. Update this paragraph if that changes. */}
-        <p>
-          To serve and measure ads, Google may process information from your device and your IP
-          address. Read how in{' '}
+          To show and measure ads and to stop fraud, Google gets this from your device: identifiers
+          that belong to this app on your device, your IP address and the approximate location that
+          follows from it, which ads you saw and tapped, and crash and performance data of the ad
+          software. I do not get this data in a form that names you. Read how Google uses it in{' '}
           <a
             href="https://policies.google.com/technologies/partner-sites"
             target="_blank"
@@ -123,10 +120,27 @@ const sections = [
           </a>
           .
         </p>
-        {/* TODO(Lu): confirm before launch. The ticket lists device IDs, IP address, coarse
-            location from IP, ads seen and tapped, and crash data. Match this to the final App
-            Store privacy labels and the Xcode privacy report. */}
-        <p>If you buy a library card, you see no ads, and the ad software does not start.</p>
+        {/* TODO(Lu): confirm before each submit. This list is the ticket 017 table. Compare it
+            with the App Store privacy labels and the Xcode privacy report. */}
+        <p>
+          The app does not ask for permission to track you, so Apple’s advertising identifier (IDFA)
+          is not available to it or to Google. The app does not track you across other apps and
+          websites.
+        </p>
+        {/* TODO(Lu): no tracking prompt (ATT) at launch. Change this paragraph if that changes. */}
+        <p>
+          In the European Economic Area, the United Kingdom and Switzerland, a consent message from
+          Google appears before your first ad. You can agree, refuse, or choose in detail. If you
+          refuse, the ads that you see are not personalised, or no ad is available. A chapter then
+          opens without an ad. The legal basis is your consent (GDPR Art. 6(1)(a)) for personalised
+          ads, and legitimate interest (Art. 6(1)(f)) for showing ads that are not personalised,
+          measuring them and stopping fraud. After you answer, you can change your answer at any
+          time in the app, under <b>Settings, Privacy choices</b>.
+        </p>
+        <p>
+          Ads are set to a general-audience (PG) content rating, and the categories gambling,
+          dating, politics and religion are blocked.
+        </p>
       </>
     ),
   },
@@ -191,11 +205,8 @@ const sections = [
     title: 'Children',
     body: (
       <p>
-        Mystery Nook is not directed at children under 16. Ads are set to a general-audience (PG)
-        content rating, and sensitive categories such as gambling, dating, politics and religion are
-        blocked.
-        {/* TODO(Lu): confirm before launch. The age is from the ads ticket (017). Check that the
-            App Store age rating answers match. */}
+        Mystery Nook is not directed at children under 16, and I do not knowingly collect data from
+        them. If you think a child shared data with the app, write to me and I will help.
       </p>
     ),
   },
@@ -213,14 +224,33 @@ const sections = [
   },
   {
     id: 'rights',
-    title: 'Questions and deletion',
+    title: 'Your rights',
     body: (
-      <p>
-        To ask a question, or to ask me to delete data about you, write to{' '}
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. The progress on your device and in your iCloud is
-        yours: you can delete it by removing the app and clearing its iCloud data in Settings on
-        your iPhone.
-      </p>
+      <>
+        <p>
+          Under the GDPR you can ask to see, correct or delete data about you, to limit or object to
+          its use, and to get a copy of it. You can take back a consent at any time: for play data
+          under <b>Settings, Share play data</b>, and for ads under <b>Settings, Privacy choices</b>
+          .
+        </p>
+        <p>
+          Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I will answer within one month. I
+          hold no data that names you, so I may need your help to find what is yours. For data that
+          Google holds from ads, Google is the right place to ask.
+        </p>
+        <p>
+          The progress on your device and in your iCloud is yours: you can delete it by removing the
+          app and clearing its iCloud data in the Settings app of your device.
+        </p>
+        <p>
+          If you think your data was used against the law, you can complain to a data protection
+          authority. In Croatia that is{' '}
+          <a href="https://azop.hr" target="_blank" rel="noopener noreferrer">
+            AZOP
+          </a>
+          , the Croatian Personal Data Protection Agency.
+        </p>
+      </>
     ),
   },
   {

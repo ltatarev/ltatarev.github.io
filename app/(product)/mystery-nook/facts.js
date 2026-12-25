@@ -17,11 +17,11 @@ export const DEVELOPER = 'Lucija Tatarević';
 export const GITHUB = 'https://github.com/ltatarev';
 
 // Change both when a fact on this page changes.
-export const UPDATED = '19 December 2026';
-export const UPDATED_ISO = '2026-12-19';
+export const UPDATED = '25 December 2026';
+export const UPDATED_ISO = '2026-12-25';
 
 export const SUMMARY =
-  'Mystery Nook is a cozy logic mystery puzzle game for iPhone. Each case is a small board of rooms. You place the suspects, one in each row and each column, with one clue for each suspect. The last free square holds the missing item, and the suspect alone in that room is the culprit. Every case has one answer and never needs a guess. It is free to start, with one-time purchases and no subscription.';
+  'Mystery Nook is a cozy logic mystery puzzle game for iPhone and iPad. Each case is a small board of rooms. You place the suspects, one in each row and each column, with one clue for each suspect. The last free square holds the missing item, and the suspect alone in that room is the culprit. Every case has one answer and never needs a guess. It is free to start, with one-time purchases and no subscription.';
 
 // The rules, in order. The how-to-play page and its HowTo JSON-LD read this list.
 export const RULES = [
@@ -46,7 +46,7 @@ export const RULES = [
 export const FEATURES = [
   'Logic mystery cases with one answer, checked by a solver',
   'One clue for each suspect, in short plain sentences',
-  'Books by genre: cozy mystery, gothic and fairytale',
+  'Books by genre: cozy mystery, gothic, winter, fairytale and fantasy',
   'A new daily case each day',
   'Hints that explain the reason for the next step',
   'Three play styles: Relaxed, Classic and No assists',
@@ -65,26 +65,35 @@ export const FACTS = [
   },
   { key: 'Genre', value: 'Puzzle. Logic, deduction, cozy mystery' },
   { key: 'Developer', value: DEVELOPER },
-  { key: 'Platform', value: 'iPhone, iOS 17 or later' },
+  { key: 'Platform', value: 'iPhone and iPad, iOS 17 or later' },
   { key: 'Android', value: 'No Android version' },
   {
     key: 'Status',
     value: LIVE ? 'Available on the App Store' : 'Not released yet. Coming to the App Store',
   },
-  { key: 'Price', value: 'Free to start. The daily case and the first book are free' },
-  { key: 'Purchases', value: 'One-time purchases for more books. No subscription' },
+  {
+    key: 'Price',
+    value:
+      'Free to download. The daily case is always free. The first 25 cases of each free book are free, and the first 5 cases of each paid book',
+  },
+  {
+    key: 'Purchases',
+    value: 'One-time purchases: paid books, library cards and hint packs. No subscription',
+  },
   {
     key: 'Ads',
-    value: 'Only when the player asks for a free hint. No ad interrupts a case',
+    value:
+      'Only when the player asks: for free hints, or to open the next chapter of a free book after its first 25 cases. No ad interrupts a case. A library card removes all ads',
   },
   { key: 'Numbers', value: 'None. The puzzle uses suspects, rooms and furniture' },
   { key: 'Guessing', value: 'Never needed. Every case has one answer that logic can reach' },
   { key: 'Offline', value: 'Yes. The cases are in the app' },
   {
     key: 'Books',
-    value: 'The Missing Scone (cozy mystery), Hollow Manor (gothic), Once Upon a Clue (fairytale)',
+    value:
+      'Free books: The Missing Muffin (cozy mystery), Hollow Manor (gothic), The Frost Fair (winter). Paid books: Once Upon a Clue (fairytale), Books & Beasts (fantasy)',
   },
-  { key: 'Languages', value: 'English and 10 more languages' },
+  { key: 'Languages', value: 'English and 11 more languages' },
   {
     key: 'How to play',
     value: 'The rules, with a worked example',
@@ -98,7 +107,7 @@ export const FACTS = [
 export const FAQ = [
   {
     q: 'What is Mystery Nook?',
-    a: 'Mystery Nook is a cozy logic mystery puzzle game for iPhone. Each case is a small board of rooms. You place the suspects with one clue each, find the missing item, and name the culprit.',
+    a: 'Mystery Nook is a cozy logic mystery puzzle game for iPhone and iPad. Each case is a small board of rooms. You place the suspects with one clue each, find the missing item, and name the culprit.',
   },
   {
     q: 'Is this Sudoku?',
@@ -114,19 +123,19 @@ export const FAQ = [
   },
   {
     q: 'Is Mystery Nook free?',
-    a: 'It is free to start. The daily case and the first book, The Missing Scone, are free. More books are one-time purchases. There is no subscription.',
+    a: 'It is free to download. The daily case is always free. The Missing Muffin, Hollow Manor and The Frost Fair are free books: the first 25 cases of each are open, and after that a short ad opens each chapter. Once Upon a Clue and Books & Beasts are paid books, each with 5 free cases. Every purchase is a one-time purchase. There is no subscription.',
   },
   {
     q: 'Will ads interrupt me?',
-    a: 'No. An ad plays only after you tap “Free hint” and confirm. If you buy a library card, the app shows no ads.',
+    a: 'No. An ad plays only after you ask for it and confirm: for free hints, or to open the next chapter of a free book. No ad plays during a case. If you buy a library card, the app shows no ads.',
   },
   {
     q: 'Do I need the internet to play?',
-    a: 'No. The cases are in the app. You need a connection only for a purchase or for a free hint from an ad.',
+    a: 'No. The cases are in the app. You need a connection only for a purchase or for an ad.',
   },
   {
     q: 'Which devices does it run on?',
-    a: 'iPhone, with iOS 17 or later. There is no Android version.',
+    a: 'iPhone and iPad, with iOS 17 or later. There is no Android version.',
   },
 ];
 

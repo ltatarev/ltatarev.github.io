@@ -117,8 +117,8 @@ const sections = [
               <h3>Find the missing item and the culprit</h3>
               <p>
                 One square is left that is outside every suspect’s row and column: row 4, column 2,
-                in the parlour. The scone was there. Agnes is the only suspect in the parlour, so
-                Agnes took the scone.
+                in the parlour. The muffin was there. Agnes is the only suspect in the parlour, so
+                Agnes took the muffin.
               </p>
             </div>
           </li>

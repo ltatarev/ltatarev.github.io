@@ -11,7 +11,7 @@ export const APP_STORE = APP_ID ? `https://apps.apple.com/app/id${APP_ID}` : '';
 // The Smart App Banner that iOS Safari draws above the page. Empty until launch.
 export const SMART_BANNER = LIVE && APP_ID ? `app-id=${APP_ID}` : '';
 
-// Where to write about the app. PLACEHOLDER: replace with the real Hide My Email
-// address before the page is shared. The landing page and the legal pages read it.
-export const EMAIL = 'hello@example.com';
+// Where to write about the app: its own Hide My Email address. The landing page and
+// the legal pages read it.
+export const EMAIL = 'bop_ripple.2o@icloud.com';
 export const NOTIFY = `mailto:${EMAIL}?subject=Tell%20me%20when%20Mystery%20Nook%20opens`;
