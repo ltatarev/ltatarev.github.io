@@ -24,6 +24,13 @@ export const metadata = {
     description: DESCRIPTION,
     images: ['/mystery-nook/og.jpg'],
   },
+  // Without this the page gets the root layout's card, which is the portfolio's.
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/mystery-nook/og.jpg'],
+  },
 };
 
 const LEAD =

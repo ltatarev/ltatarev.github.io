@@ -34,7 +34,13 @@ export const viewport = {
 
 // The Smart App Banner iOS Safari draws above every Mystery Nook page. Empty until the
 // app is live, so before launch the page sets no banner at all.
-export const metadata = SMART_BANNER ? { other: { 'apple-itunes-app': SMART_BANNER } } : {};
+//
+// `keywords: null` drops the list the root layout sets, which is about the portfolio
+// (the developer's name, React Native) and not about this game.
+export const metadata = {
+  keywords: null,
+  ...(SMART_BANNER ? { other: { 'apple-itunes-app': SMART_BANNER } } : {}),
+};
 
 export default function MysteryNookLayout({ children }) {
   return (

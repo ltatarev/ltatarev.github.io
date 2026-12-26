@@ -21,6 +21,9 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
+  // Without this the page gets the root layout's card, which is the portfolio's.
+  // No picture, the same as the Open Graph tags above.
+  twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },
 };
 
 const summary = (

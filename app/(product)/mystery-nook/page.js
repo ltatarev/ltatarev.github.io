@@ -5,7 +5,8 @@ import { Landing } from './Landing';
 // The H1 on the page stays the brand line. The title and description carry the words
 // people search for: cozy, logic, mystery, puzzle, Sudoku, iPhone. They also say that
 // the puzzle has no numbers, because the App Store name has "Sudoku" in it.
-const TITLE = 'Mystery Nook: Cozy Sudoku — a logic mystery puzzle game for iPhone';
+// Kept under 60 characters, where a search result cuts a title.
+const TITLE = 'Mystery Nook: Cozy Sudoku — logic mystery puzzle for iPhone';
 const SOCIAL_TITLE = 'Mystery Nook — small mysteries for quiet evenings';
 const DESCRIPTION =
   'A cozy logic mystery puzzle for iPhone. Place the suspects, one in each row and column, read one clue each and find the culprit. No numbers, no guesses. Free to start.';
