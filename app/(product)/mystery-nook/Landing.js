@@ -146,10 +146,9 @@ export function Landing() {
           <nav className={styles.nav} aria-label="Sections">
             <Mark eager />
             <div className={styles.navLinks}>
-              <a href="#how">How it works</a>
+              <a href="#case">Try a case</a>
               <a href="#books">Books</a>
-              <a href="#fair">Fair play</a>
-              <a href="#price">Price</a>
+              <a href="#price">Pricing</a>
               <Link href="/mystery-nook/how-to-play/">How to play</Link>
             </div>
           </nav>
