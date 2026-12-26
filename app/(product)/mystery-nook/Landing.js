@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { APP_STORE, EMAIL, LIVE, NOTIFY } from './appstore';
 import { PlayableCase } from './Board';
+import BookCover from './BookCover';
 import { FAQ } from './facts';
 import { LookSwitch } from './LookSwitch';
 import { MiniBoard } from './MiniBoard';
@@ -62,7 +63,8 @@ const CAST = [
 
 // The shelf, left to right, as the app's library has it (src/modules/library/shelf.ts).
 // The Frost Fair is the seasonal book, so its stamp is the season and not a number.
-// It borrows the owl until its own portrait is painted, as it does in the app.
+// It borrows the owl until its own portrait is painted, as it does in the app. The books
+// that are sold on their own are special editions, bound in leather.
 const BOOKS = [
   {
     id: 'cozy',
@@ -70,7 +72,7 @@ const BOOKS = [
     title: 'The Missing Muffin',
     sub: 'A village casebook',
     art: 'bear',
-    cloth: styles.clothTerracotta,
+    cloth: 'terracotta',
   },
   {
     id: 'gothic',
@@ -78,7 +80,7 @@ const BOOKS = [
     title: 'Hollow Manor',
     sub: 'Candlelit nights',
     art: 'owl',
-    cloth: styles.clothPlum,
+    cloth: 'plum',
   },
   {
     id: 'fairytale',
@@ -86,7 +88,8 @@ const BOOKS = [
     title: 'Once Upon a Clue',
     sub: 'Tales retold',
     art: 'frog',
-    cloth: styles.clothMoss,
+    cloth: 'moss',
+    leather: true,
   },
   {
     id: 'winter',
@@ -94,7 +97,7 @@ const BOOKS = [
     title: 'The Frost Fair',
     sub: 'A winter casebook',
     art: 'owl',
-    cloth: styles.clothSlate,
+    cloth: 'slate',
   },
   {
     id: 'fantasy',
@@ -102,12 +105,12 @@ const BOOKS = [
     title: 'Books & Beasts',
     sub: 'A library by night',
     art: 'dragon',
-    cloth: styles.clothTerracotta,
+    cloth: 'terracotta',
+    leather: true,
   },
 ];
 
-// Five books do not fit one board on a phone. The rows are one shelf on a wide screen
-// (the row is `display: contents` there) and two boards on a narrow one.
+// Three covers to a board, as on the app's shelf, so the lettering stays readable.
 const SHELF_ROWS = [BOOKS.slice(0, 3), BOOKS.slice(3)];
 
 function Mark({ eager = false }) {
@@ -252,20 +255,7 @@ export function Landing() {
               {SHELF_ROWS.map((row) => (
                 <div key={row[0].id} className={styles.shelfRow} role="presentation">
                   {row.map((b) => (
-                    <article key={b.id} className={`${styles.book} ${b.cloth}`} role="listitem">
-                      <span className={styles.bookVol}>{b.vol}</span>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`/mystery-nook/cover-${b.art}.jpg`}
-                        alt=""
-                        width="120"
-                        height="120"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <h3>{b.title}</h3>
-                      <p>{b.sub}</p>
-                    </article>
+                    <BookCover key={b.id} book={b} />
                   ))}
                   <div className={styles.shelfBoard} aria-hidden="true" />
                 </div>

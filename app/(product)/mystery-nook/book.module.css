@@ -1,0 +1,89 @@
+/* A book cover, in the app's points: --u is one point of a cover 122 points wide.
+   See BookCover.js for where the numbers come from. */
+.book {
+  container-type: inline-size;
+  min-width: 0;
+}
+.cover {
+  --u: calc(100cqw / 122);
+  position: relative;
+  aspect-ratio: 122 / 187;
+  overflow: hidden;
+  /* Square at the spine, worn at the open corners. */
+  border-radius: calc(2 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u));
+  color: var(--on-cloth);
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.14);
+  transition: transform 320ms var(--ease);
+  transform-origin: bottom center;
+}
+.book:hover .cover {
+  transform: translateY(-8px);
+}
+.relief,
+.grain,
+.body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The thread of the cloth, over what is pressed into it and under the lettering. */
+.grain {
+  background: url('/mystery-nook/cloth.png') 0 0 / calc(64 * var(--u)) auto;
+}
+.body {
+  --rule-out: calc(-4 * var(--u));
+  display: flex;
+  flex-direction: column;
+  padding: calc(8 * var(--u));
+  padding-left: calc(18 * var(--u));
+  /* Lettering is pressed in: a hard dark lip over each letter. */
+  text-shadow: 0 calc(-0.75 * var(--u)) calc(0.5 * var(--u)) var(--cloth-deep);
+}
+.leather .body {
+  --rule-out: calc(-2 * var(--u));
+  padding: calc(9 * var(--u)) calc(11.5 * var(--u)) calc(9 * var(--u)) calc(19 * var(--u));
+}
+.stamp,
+.body p {
+  font: 400 calc(11 * var(--u)) / calc(16 * var(--u)) var(--sans);
+  text-transform: uppercase;
+}
+.stamp {
+  letter-spacing: calc(1.2 * var(--u));
+  white-space: nowrap;
+}
+.body p {
+  letter-spacing: calc(0.3 * var(--u));
+  text-align: center;
+}
+.body h3 {
+  font: 400 calc(15 * var(--u)) / calc(18 * var(--u)) var(--display);
+}
+.rule {
+  flex: none;
+  height: max(0.5px, calc(0.5 * var(--u)));
+  margin: calc(3 * var(--u)) var(--rule-out);
+  background: var(--foil);
+  opacity: 0.8;
+  box-shadow: 0 calc(-0.75 * var(--u)) 0 rgba(23, 12, 18, 0.45);
+}
+.medallion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--ring) * var(--u));
+  height: calc(var(--ring) * var(--u));
+  margin: auto;
+}
+.medallion svg {
+  position: absolute;
+  inset: 0;
+}
+.medallion img {
+  position: relative;
+  width: calc(var(--portrait) * var(--u));
+  height: calc(var(--portrait) * var(--u));
+  border: calc(2 * var(--u)) solid var(--on-cloth);
+  border-radius: 50%;
+}

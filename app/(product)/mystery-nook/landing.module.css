@@ -499,103 +499,31 @@
   max-width: 30rem;
 }
 .shelf {
+  --gap: clamp(8px, 1.4vw, 16px);
+  display: grid;
+  gap: 34px;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+.shelfRow {
   position: relative;
   display: flex;
-  align-items: flex-end;
   justify-content: center;
-  gap: clamp(8px, 1.4vw, 16px);
-  padding-bottom: 14px;
+  gap: var(--gap);
+  padding: 0 var(--gap) 10px;
 }
-/* One shelf on a wide screen: the rows are not boxes, and one board is enough. */
-.shelfRow {
-  display: contents;
-}
-.shelfRow + .shelfRow .shelfBoard {
-  display: none;
+/* A third of the board, also in the row of two: every book is one size. */
+.shelfRow > article {
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
 }
 .shelfBoard {
   position: absolute;
-  left: -3%;
-  right: -3%;
-  bottom: 0;
-  height: 14px;
-  border-radius: 3px;
-  background: #6b3a2a;
-  box-shadow: 0 14px 22px -10px rgba(var(--shadow), 0.5);
-}
-.book {
-  position: relative;
-  flex: 1 1 0;
-  max-width: 190px;
-  aspect-ratio: 0.68;
-  border-radius: 4px 10px 10px 4px;
-  color: var(--on-cloth);
-  padding: 14px 12px 16px;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 6px;
-  text-align: center;
-  box-shadow:
-    inset 9px 0 0 rgba(0, 0, 0, 0.16),
-    inset 10px 0 0 rgba(255, 255, 255, 0.08),
-    0 10px 18px -10px rgba(var(--shadow), 0.7);
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 4px),
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px);
-  transition: transform 320ms var(--ease);
-  transform-origin: bottom center;
-}
-.book::after {
-  content: '';
-  position: absolute;
-  inset: 9px 8px 9px 18px;
-  border: 1px solid rgba(247, 235, 208, 0.42);
-  border-radius: 3px 6px 6px 3px;
-  pointer-events: none;
-}
-.book:hover {
-  transform: translateY(-8px);
-}
-.clothTerracotta {
-  background-color: var(--cloth-terracotta);
-}
-.clothPlum {
-  background-color: var(--cloth-plum);
-  aspect-ratio: 0.64;
-}
-.clothMoss {
-  background-color: var(--cloth-moss);
-  aspect-ratio: 0.72;
-}
-.clothSlate {
-  background-color: var(--cloth-slate);
-  aspect-ratio: 0.66;
-}
-.book img {
-  width: 58%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(247, 235, 208, 0.7);
-  margin-left: 8px;
-}
-.bookVol {
-  font: 600 0.6875rem / 1 var(--sans);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.85;
-  margin-left: 8px;
-}
-.book h3 {
-  font: 600 clamp(0.95rem, 1.7vw, 1.25rem) / 1.1 var(--display);
-  text-wrap: balance;
-  margin: 4px 0 0 8px;
-}
-.book p {
-  font-size: 0.75rem;
-  opacity: 0.85;
-  margin-left: 8px;
+  inset: auto 0 0;
+  height: 10px;
+  border-top: 1px solid var(--foil);
+  background: var(--shelf-board);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
 }
 
 .cast {
@@ -990,33 +918,6 @@
     flex: 1 1 auto;
   }
 }
-/* Two boards on a phone: three books, then two with room left for the next ones. */
-@media (max-width: 560px) {
-  .shelf {
-    display: grid;
-    gap: 26px;
-    padding-bottom: 0;
-  }
-  .shelfRow {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 8px;
-    padding-bottom: 14px;
-  }
-  .shelfRow + .shelfRow .shelfBoard {
-    display: block;
-  }
-  .shelfBoard {
-    left: 0;
-    right: 0;
-  }
-  .book {
-    flex: 0 1 calc((100% - 16px) / 3);
-  }
-}
-
 @media (max-width: 420px) {
   .wrap {
     width: min(100% - 32px, 1120px);
@@ -1031,8 +932,5 @@
   .pick img {
     width: 40px;
     height: 40px;
-  }
-  .book p {
-    display: none;
   }
 }
