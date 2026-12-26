@@ -13,13 +13,13 @@
     "posters": "node scripts/moviest-posters.mjs"
   },
   "dependencies": {
-    "next": "16.2.11",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
     "eslint": "9.39.5",
-    "eslint-config-next": "16.2.11",
+    "eslint-config-next": "16.5.3",
     "prettier": "3.8.2"
   },
   "engines": {
