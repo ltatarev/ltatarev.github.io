@@ -67,18 +67,26 @@ const sections = [
     body: (
       <>
         <p>
-          Paid books, library cards and hint packs are one-time purchases. There is no subscription.
-          Apple takes the payment through the App Store.
+          Paid books, library cards, card upgrades and hint packs are one-time purchases. There is
+          no subscription. Apple takes the payment through the App Store.
         </p>
         <p>
-          You can restore your books and cards on a new device with the same Apple Account. Family
-          Sharing shares books and cards with your family where Apple allows it. Hints are saved in
-          your iCloud and are not shared with your family.
+          If you own a library card, you can upgrade to a higher card and pay less than its full
+          price.
+        </p>
+        <p>
+          You can restore your books, cards and upgrades on a new device with the same Apple
+          Account. Family Sharing shares books and cards with your family where Apple allows it.
+          Hints are saved in your iCloud and are not shared with your family.
         </p>
         <p>Hints that you buy do not expire.</p>
         <p>
           A Librarian card includes every paid book that is in the Shop on the day you buy the card.
           It does not include books that come out later.
+        </p>
+        <p>
+          A Bookworm card and a Librarian card open every past daily case. Without one, a past day
+          that you solved or started stays open.
         </p>
       </>
     ),

@@ -5,7 +5,7 @@ import { APP_STORE, LIVE } from './appstore';
 // engine or an AI assistant that compares them finds the same answer each time.
 //
 // Add a fact only when it is true in the app that ships. Prices are not here on
-// purpose: they are not final.
+// purpose (Lu, 2026-12-26): they differ by country, and the Shop shows them.
 
 export const SITE = 'https://ltatarev.github.io';
 export const PAGE_URL = `${SITE}/mystery-nook/`;
@@ -17,8 +17,8 @@ export const DEVELOPER = 'Lucija Tatarević';
 export const GITHUB = 'https://github.com/ltatarev';
 
 // Change both when a fact on this page changes.
-export const UPDATED = '25 December 2026';
-export const UPDATED_ISO = '2026-12-25';
+export const UPDATED = '26 December 2026';
+export const UPDATED_ISO = '2026-12-26';
 
 export const SUMMARY =
   'Mystery Nook is a cozy logic mystery puzzle game for iPhone and iPad. Each case is a small board of rooms. You place the suspects, one in each row and each column, with one clue for each suspect. The last free square holds the missing item, and the suspect alone in that room is the culprit. Every case has one answer and never needs a guess. It is free to start, with one-time purchases and no subscription.';
@@ -46,11 +46,16 @@ export const RULES = [
 export const FEATURES = [
   'Logic mystery cases with one answer, checked by a solver',
   'One clue for each suspect, in short plain sentences',
-  'Books by genre: cozy mystery, gothic, winter, fairytale and fantasy',
-  'A new daily case each day',
+  'Five books with 285 cases: cozy mystery, gothic, winter, fairytale and fantasy',
+  'Boards from 4×4 to 8×8, from easy to expert, and three short lessons',
+  'A new daily case each day, and a book of past cases',
   'Hints that explain the reason for the next step',
-  'Three play styles: Relaxed, Classic and No assists',
+  'Three play styles: Guided, Classic and No assists',
   'Paper and Ink themes, and a high-contrast board',
+  'Home Screen and Lock Screen widgets',
+  'A Notebook with stamps and your solved cases',
+  'iCloud sync with no account',
+  '12 languages',
   'Works offline',
 ];
 
@@ -78,7 +83,13 @@ export const FACTS = [
   },
   {
     key: 'Purchases',
-    value: 'One-time purchases: paid books, library cards and hint packs. No subscription',
+    value:
+      'One-time purchases: paid books, library cards, card upgrades and hint packs. No subscription',
+  },
+  {
+    key: 'Library cards',
+    value:
+      'Three cards. The Reader: no ads, every chapter of the free books open, 1 hint a day. The Bookworm: the same with 2 hints a day, and every past daily case. The Librarian: the same as the Bookworm, and every paid book that is in the Shop on the day you buy the card',
   },
   {
     key: 'Ads',
@@ -89,11 +100,36 @@ export const FACTS = [
   { key: 'Guessing', value: 'Never needed. Every case has one answer that logic can reach' },
   { key: 'Offline', value: 'Yes. The cases are in the app' },
   {
+    key: 'Cases',
+    value:
+      '285 cases in five books, on boards from 4×4 to 8×8, from easy to expert. Three short lessons teach the rules',
+  },
+  {
     key: 'Books',
     value:
-      'Free books: The Missing Muffin (cozy mystery), Hollow Manor (gothic), The Frost Fair (winter). Paid books: Once Upon a Clue (fairytale), Books & Beasts (fantasy)',
+      'Free books: The Missing Muffin (cozy mystery, 65 cases), Hollow Manor (gothic, 65 cases), The Frost Fair (winter, 55 cases). Paid books: Once Upon a Clue (fairytale, 60 cases), Books & Beasts (fantasy, 40 cases)',
   },
-  { key: 'Languages', value: 'English and 11 more languages' },
+  {
+    key: 'Daily case',
+    value:
+      'One new case each day, free, the same for every player. Past cases: a day that you solved or started stays open, and a Bookworm or Librarian card opens every past day',
+  },
+  {
+    key: 'Hints',
+    value:
+      'Three steps: which clue next (always free), explain the step, place one suspect. Hints come from the daily case, a finished book, a library card, a short ad or a hint pack. They do not expire',
+  },
+  {
+    key: 'Play styles',
+    value: 'Guided, Classic and No assists. Each assist also has its own switch in Settings',
+  },
+  { key: 'Widgets', value: 'Home Screen and Lock Screen widgets' },
+  { key: 'Account', value: 'None. Progress is saved on the device and in the player’s own iCloud' },
+  {
+    key: 'Languages',
+    value:
+      '12: English, Chinese (Traditional), Croatian, Dutch, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil) and Spanish. The language can be changed in Settings',
+  },
   {
     key: 'How to play',
     value: 'The rules, with a worked example',
@@ -128,6 +164,22 @@ export const FAQ = [
   {
     q: 'Will ads interrupt me?',
     a: 'No. An ad plays only after you ask for it and confirm: for free hints, or to open the next chapter of a free book. No ad plays during a case. If you buy a library card, the app shows no ads.',
+  },
+  {
+    q: 'What does a library card give?',
+    a: 'A library card is a one-time purchase, and there are three. The Reader removes all ads, opens every chapter of the free books and gives 1 hint a day. The Bookworm does the same with 2 hints a day, and opens every past daily case. The Librarian does all of that and includes every paid book that is in the Shop on the day you buy it. Books that come out later are sold on their own.',
+  },
+  {
+    q: 'Can I play the daily cases I missed?',
+    a: 'Yes, in Past cases. A day that you solved or started stays open to you. A Bookworm or Librarian card opens every past day. A past day that you solve later counts as a solved case, but not for your streak.',
+  },
+  {
+    q: 'Is my progress saved on all my devices?',
+    a: 'Yes, if iCloud is on. The app saves your progress in your own iCloud account, so it is on your iPhone and your iPad. There is no account to make and no sign-in.',
+  },
+  {
+    q: 'Which languages does it have?',
+    a: 'Twelve: English, Chinese (Traditional), Croatian, Dutch, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil) and Spanish. You can choose the language in Settings.',
   },
   {
     q: 'Do I need the internet to play?',

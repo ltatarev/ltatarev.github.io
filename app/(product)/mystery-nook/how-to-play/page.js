@@ -40,16 +40,54 @@ const cell = ({ value, link }) => {
   );
 };
 
+// The app's own glossary (Settings, How to play, Clue words), in the app's words.
 const CLUE_WORDS = [
   ['In a room', 'The suspect is on one of the squares inside that room.'],
   ['Not in a room', 'The suspect is on a square outside that room.'],
-  ['Beside a piece of furniture', 'The suspect is on a square that touches the furniture.'],
-  ['On a seat', 'The suspect is on a square that holds a seat, such as a chair or a sofa.'],
+  [
+    'Beside',
+    'The square shares a side with the furniture, in the same room. A square on a diagonal or behind a wall is not beside it.',
+  ],
+  [
+    'Sat on, sat in',
+    'The suspect is on the square of a seat, such as an armchair or a bench. A suspect can use that square.',
+  ],
+  ['Sitting down', 'On a seat: an armchair, a bed or any furniture a suspect can sit on.'],
   ['Same row or column as someone', 'The suspect shares a row or a column with the named suspect.'],
-  ['In a corner', 'The suspect is on one of the four corner squares of the house.'],
-  ['At the edge of the house', 'The suspect is on a square along the outer edge of the board.'],
-  ['Alone in a room', 'No other suspect is in that room.'],
-  ['Shared a room with', 'The suspect is in the same room as the named suspect.'],
+  [
+    'Row from the top, column from the left',
+    'Rows are counted from the top and columns from the left. The 1st row is the one at the top.',
+  ],
+  ['Row with no furniture', 'No square of the row holds furniture, not even an armchair or a bed.'],
+  [
+    'Corner of the house',
+    'Only the four corner squares of the whole board, not the corners of a room.',
+  ],
+  ['Corner of a room', 'A square where two walls of its room meet.'],
+  ['Edge of the house', 'Any square in the outer ring of the board.'],
+  [
+    'Away from every wall',
+    'No side of the square is a wall: the squares above, below, left and right are all in the same room.',
+  ],
+  ['Alone in a room', 'No other suspect is in that room. The missing item may be there.'],
+  ['Shared a room with', 'In the same room as the named suspect. Other people may be in it too.'],
+  ['The only one', 'Nobody else: no other suspect, and not the missing item either.'],
+  [
+    'Smallest room, largest room',
+    'Count every square of each room, furniture included. No other room has the same size.',
+  ],
+  [
+    'A room with',
+    'Some square of the room holds that furniture. The suspect does not have to be beside it.',
+  ],
+  [
+    'A room that shares a wall with',
+    'A square of one room is side by side with a square of the other room.',
+  ],
+  [
+    'Missing item',
+    'It is never on furniture, not even in an armchair or on a bed. It is always on an empty floor square.',
+  ],
 ];
 
 const sections = [
@@ -144,18 +182,26 @@ const sections = [
     id: 'play-styles',
     title: 'Play styles',
     body: (
-      <ul>
-        <li>
-          <b>Relaxed</b> crosses out rows and columns for you, shows mistakes and rings bold words.
-        </li>
-        <li>
-          <b>Classic</b> crosses out rows and columns and rings bold words, but shows no mistake
-          marks.
-        </li>
-        <li>
-          <b>No assists</b> marks nothing for you, and there is no Hint button.
-        </li>
-      </ul>
+      <>
+        <ul>
+          <li>
+            <b>Guided</b> crosses out rows and columns for you, shows mistakes and rings bold words.
+            It also helps more on hard cases.
+          </li>
+          <li>
+            <b>Classic</b> crosses out rows and columns and rings bold words, but shows no mistake
+            marks.
+          </li>
+          <li>
+            <b>No assists</b> marks nothing for you, and there is no Hint button.
+          </li>
+        </ul>
+        <p>
+          You can change the style at any time in Settings, or choose each assist on its own. You
+          also choose which cases Next case serves: <b>Relaxed</b> serves easy and medium cases, and{' '}
+          <b>Adventurous</b> serves every case. Hard cases stay open in every book.
+        </p>
+      </>
     ),
   },
   {
@@ -175,6 +221,12 @@ const sections = [
             <b>Place one suspect.</b> It puts one suspect on the board for you.
           </li>
         </ol>
+        <p>
+          The second and third steps cost hints. In the three lessons every step is free. You get a
+          hint when you solve the daily case on its day, and more when you finish a book. A library
+          card gives hints each day. You can also watch a short ad for 2 hints, or buy a pack. Hints
+          do not expire.
+        </p>
       </>
     ),
   },

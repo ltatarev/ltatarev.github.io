@@ -32,7 +32,7 @@ function Cta() {
       <a className={styles.btn} href={NOTIFY}>
         Tell me when it opens
       </a>
-      <span className={styles.ctaNote}>Coming to iPhone. Or write to {EMAIL}</span>
+      <span className={styles.ctaNote}>Coming to iPhone and iPad. Or write to {EMAIL}</span>
     </div>
   );
 }
@@ -59,6 +59,56 @@ const CAST = [
   { id: 'otis', name: 'Otis', role: 'Gardener', alt: 'Otis, a frog in a straw hat' },
   { id: 'barnaby', name: 'Barnaby', role: 'Baker', alt: "Barnaby, a bear in a baker's hat" },
 ];
+
+// The shelf, left to right, as the app's library has it (src/modules/library/shelf.ts).
+// The Frost Fair is the seasonal book, so its stamp is the season and not a number.
+// It borrows the owl until its own portrait is painted, as it does in the app.
+const BOOKS = [
+  {
+    id: 'cozy',
+    vol: 'Vol. I',
+    title: 'The Missing Muffin',
+    sub: 'A village casebook',
+    art: 'bear',
+    cloth: styles.clothTerracotta,
+  },
+  {
+    id: 'gothic',
+    vol: 'Vol. II',
+    title: 'Hollow Manor',
+    sub: 'Candlelit nights',
+    art: 'owl',
+    cloth: styles.clothPlum,
+  },
+  {
+    id: 'fairytale',
+    vol: 'Vol. III',
+    title: 'Once Upon a Clue',
+    sub: 'Tales retold',
+    art: 'frog',
+    cloth: styles.clothMoss,
+  },
+  {
+    id: 'winter',
+    vol: 'Winter',
+    title: 'The Frost Fair',
+    sub: 'A winter casebook',
+    art: 'owl',
+    cloth: styles.clothSlate,
+  },
+  {
+    id: 'fantasy',
+    vol: 'Vol. V',
+    title: 'Books & Beasts',
+    sub: 'A library by night',
+    art: 'dragon',
+    cloth: styles.clothTerracotta,
+  },
+];
+
+// Five books do not fit one board on a phone. The rows are one shelf on a wide screen
+// (the row is `display: contents` there) and two boards on a narrow one.
+const SHELF_ROWS = [BOOKS.slice(0, 3), BOOKS.slice(3)];
 
 function Mark({ eager = false }) {
   return (
@@ -188,56 +238,38 @@ export function Landing() {
               </h2>
               <p>
                 Start in the village with a missing muffin. Go down the cellar stairs of Hollow
-                Manor on a stormy night. Then read the old tales again, with a plain clue under each
-                rhyme.
+                Manor on a stormy night. Walk the Frost Fair with gingerbread and cocoa. Read the
+                old tales again, with a plain clue under each rhyme. Then sit in a library that
+                opens at midnight.
               </p>
-              <p>A case takes a few minutes. A daily case waits for you each morning.</p>
+              <p>
+                Five books hold 285 cases. A case takes a few minutes. A daily case waits for you
+                each morning, and the ones you missed are kept in Past cases.
+              </p>
             </div>
 
             <div className={styles.shelf} role="list">
-              <article className={`${styles.book} ${styles.clothTerracotta}`} role="listitem">
-                <span className={styles.bookVol}>Vol. I</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mystery-nook/cover-bear.jpg"
-                  alt=""
-                  width="120"
-                  height="120"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <h3>The Missing Muffin</h3>
-                <p>A village casebook</p>
-              </article>
-              <article className={`${styles.book} ${styles.clothPlum}`} role="listitem">
-                <span className={styles.bookVol}>Vol. II</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mystery-nook/cover-owl.jpg"
-                  alt=""
-                  width="120"
-                  height="120"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <h3>Hollow Manor</h3>
-                <p>Forty nights</p>
-              </article>
-              <article className={`${styles.book} ${styles.clothMoss}`} role="listitem">
-                <span className={styles.bookVol}>Vol. III</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mystery-nook/cover-frog.jpg"
-                  alt=""
-                  width="120"
-                  height="120"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <h3>Once Upon a Clue</h3>
-                <p>Tales retold</p>
-              </article>
-              <div className={styles.shelfBoard} aria-hidden="true" />
+              {SHELF_ROWS.map((row) => (
+                <div key={row[0].id} className={styles.shelfRow} role="presentation">
+                  {row.map((b) => (
+                    <article key={b.id} className={`${styles.book} ${b.cloth}`} role="listitem">
+                      <span className={styles.bookVol}>{b.vol}</span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/mystery-nook/cover-${b.art}.jpg`}
+                        alt=""
+                        width="120"
+                        height="120"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <h3>{b.title}</h3>
+                      <p>{b.sub}</p>
+                    </article>
+                  ))}
+                  <div className={styles.shelfBoard} aria-hidden="true" />
+                </div>
+              ))}
             </div>
           </div>
 
@@ -309,9 +341,10 @@ export function Landing() {
               </h2>
               <dl className={styles.styleList}>
                 <div>
-                  <dt>Relaxed</dt>
+                  <dt>Guided</dt>
                   <dd>
-                    Crosses out rows and columns for you, shows mistakes and rings bold words.
+                    Crosses out rows and columns for you, shows mistakes and rings bold words. It
+                    also helps more on hard cases.
                   </dd>
                 </div>
                 <div>
@@ -325,7 +358,7 @@ export function Landing() {
               </dl>
               <p>
                 Large text, a clean board with initials, and a timer that is off until you ask for
-                it. In English and 11 more languages.
+                it. Widgets for your Home Screen and Lock Screen. In English and 11 more languages.
               </p>
             </div>
           </div>
@@ -348,6 +381,7 @@ export function Landing() {
                 one-time purchases. There is no subscription.
               </li>
               <li>An ad plays only when you ask for one. No ad interrupts a case.</li>
+              <li>A library card removes every ad and gives you hints each day.</li>
             </ul>
             <Cta />
           </div>

@@ -506,6 +506,13 @@
   gap: clamp(8px, 1.4vw, 16px);
   padding-bottom: 14px;
 }
+/* One shelf on a wide screen: the rows are not boxes, and one board is enough. */
+.shelfRow {
+  display: contents;
+}
+.shelfRow + .shelfRow .shelfBoard {
+  display: none;
+}
 .shelfBoard {
   position: absolute;
   left: -3%;
@@ -560,6 +567,10 @@
 .clothMoss {
   background-color: var(--cloth-moss);
   aspect-ratio: 0.72;
+}
+.clothSlate {
+  background-color: var(--cloth-slate);
+  aspect-ratio: 0.66;
 }
 .book img {
   width: 58%;
@@ -979,6 +990,33 @@
     flex: 1 1 auto;
   }
 }
+/* Two boards on a phone: three books, then two with room left for the next ones. */
+@media (max-width: 560px) {
+  .shelf {
+    display: grid;
+    gap: 26px;
+    padding-bottom: 0;
+  }
+  .shelfRow {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+  .shelfRow + .shelfRow .shelfBoard {
+    display: block;
+  }
+  .shelfBoard {
+    left: 0;
+    right: 0;
+  }
+  .book {
+    flex: 0 1 calc((100% - 16px) / 3);
+  }
+}
+
 @media (max-width: 420px) {
   .wrap {
     width: min(100% - 32px, 1120px);

@@ -1,11 +1,11 @@
 import { EMAIL } from '../appstore';
 import { LegalDoc } from '../LegalDoc';
 
-// Matches the app at its first release (ads ticket 017, play data ticket 060). A line that
-// only Lu can confirm is marked TODO(Lu).
+// Matches the app at its first release (ads ticket 017, play data ticket 060, and "Report a
+// problem" in Settings). A line that only Lu can confirm is marked TODO(Lu).
 
 // This page keeps its own date, so a change here does not re-date the terms or the facts.
-const UPDATED = '25 December 2026';
+const UPDATED = '26 December 2026';
 
 const TITLE = 'Mystery Nook privacy policy';
 const DESCRIPTION =
@@ -164,6 +164,10 @@ const sections = [
             opened (an ad or a library card)
           </li>
           <li>
+            when the app offers you an ad for hints, whether you watch it, whether an ad was ready,
+            and whether you got the hints
+          </li>
+          <li>
             the app version, how the app was installed (App Store or TestFlight), the iOS version,
             the device model and the language
           </li>
@@ -198,6 +202,43 @@ const sections = [
           answers, with their dates, are kept on your device only.
         </p>
       </>
+    ),
+  },
+  {
+    id: 'report',
+    title: 'Report a problem',
+    body: (
+      <>
+        <p>
+          The app keeps a short log on your device of what happened in it, for example that a case
+          was opened or solved, or that a sync or a purchase failed. The log holds times, counts,
+          and the ids of cases and books. It never holds your name, your profile name or your notes.
+          “Report this case” in a case only adds a line to this log. The log stays on your device.
+        </p>
+        <p>
+          If you choose <b>Settings, Report a problem</b>, the app opens an email to me with this
+          log, the app version, the iOS version and the language of the app. You can read the email
+          before you send it. Nothing is sent unless you send it. When you do, I also get your email
+          address, as with any email.
+        </p>
+        {/* TODO(Lu): confirm before launch. How long a report email is kept, and the legal basis
+            in the next paragraph. */}
+        <p>
+          I use a report only to find and fix the problem and to answer you, and I keep it only as
+          long as I need it for that. The legal basis is my legitimate interest in fixing the app
+          and answering you (GDPR Art. 6(1)(f)).
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'reminders',
+    title: 'Reminders',
+    body: (
+      <p>
+        The daily reminder is off until you turn it on. Your device makes the reminder itself, at
+        most one a day. Nothing is sent to me for it.
+      </p>
     ),
   },
   {
