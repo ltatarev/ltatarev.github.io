@@ -1,9 +1,11 @@
-import { Moved, movedMetadata } from '../Moved';
+import { LEGAL_MOVED, Moved, movedMetadata } from '../Moved';
+import { PrivacyPolicyPage, pageMetadata } from './Policy';
 
 const PATH = '/privacy-policy/';
 
-export const metadata = movedMetadata(PATH);
+// A real page or a redirect: see the switch in ../Moved.js.
+export const metadata = LEGAL_MOVED ? movedMetadata(PATH) : pageMetadata;
 
 export default function Page() {
-  return <Moved path={PATH} />;
+  return LEGAL_MOVED ? <Moved path={PATH} /> : <PrivacyPolicyPage />;
 }

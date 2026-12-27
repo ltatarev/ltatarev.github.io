@@ -49,6 +49,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # 'true' turns the Mystery Nook privacy policy and terms into redirects.
+          # See app/(product)/mystery-nook/Moved.js.
+          NOOK_LEGAL_MOVED: ${{ vars.NOOK_LEGAL_MOVED }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

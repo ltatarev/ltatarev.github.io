@@ -18,8 +18,8 @@ npm run lint
 
 ```
 app/          routes (/, and one folder per app under app/(product): /lumee, /moviest,
-              /photo-cleanup, /keepsake) + globals.css. /mystery-nook only redirects:
-              that site moved to mysterynook.neatlittle.app, in its own repository
+              /photo-cleanup, /keepsake) + globals.css. /mystery-nook redirects to
+              mysterynook.neatlittle.app, but see "Mystery Nook switch" below
 components/   UI — MenuBar, Hero/Scrapbook, Finder, ControlCenter, Reminders, Contact, Dock
 lib/          project + experience data, shared clock and reveal hooks
 public/       static assets (committed — not a build directory)
@@ -33,6 +33,20 @@ for contact. Styles live in a single `app/globals.css` using CSS custom properti
 
 Pushes to `main` run `.github/workflows/deploy.yml`, which builds the static export and
 publishes `./out` to GitHub Pages. `public/.nojekyll` keeps Pages from stripping `_next/`.
+
+## Mystery Nook switch
+
+Mystery Nook moved to `mysterynook.neatlittle.app`. Its privacy policy and terms are
+still real pages here, because the first version of the app opens them at this address.
+When a version that opens the new addresses is out, turn them into redirects:
+
+```bash
+gh variable set NOOK_LEGAL_MOVED --body true
+gh workflow run deploy.yml
+```
+
+To go back, set it to `false` and run the workflow again. The reason is in
+`app/(product)/mystery-nook/Moved.js`.
 
 ## Useful links
 

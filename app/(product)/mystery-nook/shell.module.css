@@ -1,0 +1,21 @@
+/* The wrapper the segment layout puts around every Mystery Nook page.
+
+   next/font exposes its faces as custom properties on whichever element carries the
+   generated class, and a nested layout can't reach <html> — so the stacks that depend
+   on them are declared here rather than in mystery-nook.css :root, and inherit down
+   to the whole page from this one element. The body text styles live here for the
+   same reason: they need --sans. */
+.root {
+  --display: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
+  --serif: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
+  --sans: var(--font-schibsted), 'Avenir Next', 'Segoe UI', sans-serif;
+
+  font-family: var(--sans);
+  font-optical-sizing: auto;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
