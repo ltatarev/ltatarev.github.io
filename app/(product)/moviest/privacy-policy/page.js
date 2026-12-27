@@ -8,7 +8,8 @@ const DESCRIPTION = 'What Moviest stores, what leaves your phone, and what it do
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/moviest/privacy-policy/' },
+  // The same document is on the app's own site, and that copy is the one to index.
+  alternates: { canonical: 'https://moviest.neatlittle.app/privacy-policy' },
   openGraph: {
     type: 'article',
     url: '/moviest/privacy-policy/',

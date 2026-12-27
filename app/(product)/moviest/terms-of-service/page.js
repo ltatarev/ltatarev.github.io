@@ -8,7 +8,8 @@ const DESCRIPTION = 'The terms you agree to by using Moviest.';
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/moviest/terms-of-service/' },
+  // The same document is on the app's own site, and that copy is the one to index.
+  alternates: { canonical: 'https://moviest.neatlittle.app/terms-of-service' },
   openGraph: {
     type: 'article',
     url: '/moviest/terms-of-service/',

@@ -17,8 +17,8 @@ npm run lint
 ## Structure
 
 ```
-app/          routes (/, and one folder per app under app/(product): /lumee, /moviest,
-              /photo-cleanup, /keepsake) + globals.css. /mystery-nook redirects to
+app/          routes (/, and one folder per app under app/(product): /lumee,
+              /photo-cleanup, /keepsake; /moviest redirects, see "Moviest" below) + globals.css. /mystery-nook redirects to
               mysterynook.neatlittle.app, but see "Mystery Nook switch" below
 components/   UI — MenuBar, Hero/Scrapbook, Finder, ControlCenter, Reminders, Contact, Dock
 lib/          project + experience data, shared clock and reveal hooks
@@ -47,6 +47,14 @@ gh workflow run deploy.yml
 
 To go back, set it to `false` and run the workflow again. The reason is in
 `app/(product)/mystery-nook/Moved.js`.
+
+## Moviest
+
+Moviest moved to `moviest.neatlittle.app` (the `the-moviest` repository). `/moviest/`
+and its feature, import, compare and facts pages redirect there. Its privacy policy and
+terms are still real pages here, because the app and its App Store listing open them at
+this address: do not remove them, and make a change to either in both repositories. The
+reason is in `app/(product)/moviest/Moved.js`.
 
 ## Useful links
 

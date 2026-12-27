@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Children, useEffect, useRef, useState } from 'react';
 import styles from './legal.module.css';
+import { MOVIEST_SITE } from './Moved';
 
 export const EMAIL = 'rushed-marble-3q@icloud.com';
 
@@ -201,14 +202,14 @@ export function LegalDoc({
 
       <header className={styles.nav} ref={navRef}>
         <div className={styles.navIn}>
-          <Link className={styles.mark} href="/moviest/">
+          <a className={styles.mark} href={`${MOVIEST_SITE}/`}>
             <span className={styles.markIcon} aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/icons/moviest.png" alt="" draggable="false" />
             </span>
             moviest
-          </Link>
-          <Link className={styles.back} href="/moviest/">
+          </a>
+          <a className={styles.back} href={`${MOVIEST_SITE}/`}>
             <svg
               width="16"
               height="16"
@@ -223,7 +224,7 @@ export function LegalDoc({
               <path d="M12 19l-7-7 7-7" />
             </svg>
             Back to Moviest
-          </Link>
+          </a>
         </div>
       </header>
 
@@ -287,11 +288,12 @@ export function LegalDoc({
         <div className={styles.foot}>
           <span>© 2026 Moviest — a hobby project.</span>
           <nav className={styles.footLinks} aria-label="Moviest pages">
-            <Link href="/moviest/">Home</Link>
-            <Link href="/moviest/features/">Features</Link>
-            <Link href="/moviest/import/">Import</Link>
-            <Link href="/moviest/compare/">Compare</Link>
-            <Link href="/moviest/facts/">Facts</Link>
+            {/* The other Moviest pages are on the app's own site: ./Moved.js */}
+            <a href={`${MOVIEST_SITE}/`}>Home</a>
+            <a href={`${MOVIEST_SITE}/features`}>Features</a>
+            <a href={`${MOVIEST_SITE}/import`}>Import</a>
+            <a href={`${MOVIEST_SITE}/compare`}>Compare</a>
+            <a href={`${MOVIEST_SITE}/facts`}>Facts</a>
             <Link href="/moviest/privacy-policy/">Privacy</Link>
             <Link href="/moviest/terms-of-service/">Terms</Link>
             {/* a plain anchor, not next/link: the desktop is the other design

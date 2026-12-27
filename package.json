@@ -9,8 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "posters": "node scripts/moviest-posters.mjs"
+    "lint": "eslint ."
   },
   "dependencies": {
     "next": "16.5.3",

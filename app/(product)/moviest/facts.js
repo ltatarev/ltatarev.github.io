@@ -27,8 +27,8 @@ export const COMPARE_CHECKED = '4 November 2026';
 export const COMPARE_CHECKED_ISO = '2026-11-04';
 
 // The web version: the browsing half of Moviest. The watchlist is in the app.
-export const WEBAPP_HOST = 'the-moviest.vercel.app';
-export const WEBAPP = `https://${WEBAPP_HOST}/`;
+export const WEBAPP_HOST = 'moviest.neatlittle.app';
+export const WEBAPP = `https://${WEBAPP_HOST}/home`;
 
 export const SUMMARY =
   'Moviest is a free film and TV tracker for iPhone and iPad. It keeps films and shows in one watchlist, tracks every episode, shows return dates, and lets you rate what you watch and see where to stream it. No account, no ads, and your library stays yours.';
@@ -89,7 +89,7 @@ export const FACTS = [
   {
     key: 'Web version',
     value:
-      'the-moviest.vercel.app, for browsing: film and show pages, where to watch, and the rating of every episode by season. The watchlist and your own ratings are in the app',
+      'moviest.neatlittle.app, for browsing: film and show pages, where to watch, and the rating of every episode by season. The watchlist and your own ratings are in the app',
     link: WEBAPP,
   },
   { key: 'Download', value: 'App Store', link: APP_STORE },
@@ -128,7 +128,7 @@ export const FAQ = [
   },
   {
     q: 'Is there a web version of Moviest?',
-    a: 'Yes, for browsing. The web version at the-moviest.vercel.app has film and show pages with cast and where to watch, and a page for each show with the rating of every episode by season. The watchlist, episode tracking and your own ratings are in the iPhone and iPad app.',
+    a: 'Yes, for browsing. The web version at moviest.neatlittle.app has film and show pages with cast and where to watch, and a page for each show with the rating of every episode by season. The watchlist, episode tracking and your own ratings are in the iPhone and iPad app.',
   },
   {
     q: 'Where does the film and TV data come from?',
