@@ -1,17 +1,9 @@
 import { APP_STORE } from '../(product)/moviest/appstore';
 import { FACTS, FAQ, PAGE_URL, SITE, SUMMARY, UPDATED, WEBAPP } from '../(product)/moviest/facts';
-import {
-  FACTS as NOOK_FACTS,
-  FAQ as NOOK_FAQ,
-  PAGE_URL as NOOK_URL,
-  RULES as NOOK_RULES,
-  SUMMARY as NOOK_SUMMARY,
-  UPDATED as NOOK_UPDATED,
-} from '../(product)/mystery-nook/facts';
 
 // /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org). Built
-// from the same facts.js files as the Moviest and Mystery Nook pages, so the text here
-// and the text on the pages cannot disagree.
+// from the same facts.js file as the Moviest pages, so the text here and the text on the
+// pages cannot disagree. Mystery Nook has its own site, with its own /llms.txt.
 export const dynamic = 'force-static';
 
 const body = `# ltatarev.github.io
@@ -39,30 +31,12 @@ Pages:
 Questions:
 ${FAQ.map(({ q, a }) => `- ${q} ${a}`).join('\n')}
 
-## Mystery Nook
-
-${NOOK_SUMMARY}
-
-Facts (updated ${NOOK_UPDATED}):
-${NOOK_FACTS.map((f) => `- ${f.key}: ${f.value}`).join('\n')}
-
-Rules:
-${NOOK_RULES.map((r, i) => `${i + 1}. ${r.name}. ${r.text}`).join('\n')}
-
-Pages:
-- [Mystery Nook](${NOOK_URL}): the landing page, with a case you can solve in the browser
-- [How to play](${NOOK_URL}how-to-play/): the rules, a worked example and what the clue words mean
-- [Privacy policy](${NOOK_URL}privacy-policy/)
-- [Terms](${NOOK_URL}terms-of-service/)
-
-Questions:
-${NOOK_FAQ.map(({ q, a }) => `- ${q} ${a}`).join('\n')}
-
 ## Other apps
 
 - [Lumee](${SITE}/lumee/)
 - [Photo Cleanup](${SITE}/photo-cleanup/)
 - [Keepsake](${SITE}/keepsake/)
+- [Mystery Nook](https://mysterynook.neatlittle.app/): a cozy logic mystery puzzle game, on its own site ([llms.txt](https://mysterynook.neatlittle.app/llms.txt))
 `;
 
 export function GET() {

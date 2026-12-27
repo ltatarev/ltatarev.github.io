@@ -18,7 +18,8 @@ npm run lint
 
 ```
 app/          routes (/, and one folder per app under app/(product): /lumee, /moviest,
-              /photo-cleanup, /keepsake, /mystery-nook) + globals.css
+              /photo-cleanup, /keepsake) + globals.css. /mystery-nook only redirects:
+              that site moved to mysterynook.neatlittle.app, in its own repository
 components/   UI — MenuBar, Hero/Scrapbook, Finder, ControlCenter, Reminders, Contact, Dock
 lib/          project + experience data, shared clock and reveal hooks
 public/       static assets (committed — not a build directory)
