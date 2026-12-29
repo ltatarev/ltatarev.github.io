@@ -1,17 +1,9 @@
-import { Landing } from './Landing';
+import { Moved, movedMetadata } from './Moved';
 
-const TITLE = 'Lumee — see your feed before you post';
-const DESCRIPTION =
-  'Lumee is a quiet little planner for your Instagram grid. Rearrange posts, drop in placeholders, write captions ahead of time. iPhone and iPad.';
+const PATH = '/';
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: '/lumee/' },
-  openGraph: { type: 'website', url: '/lumee/', title: TITLE, description: DESCRIPTION },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
-};
+export const metadata = movedMetadata(PATH);
 
-export default function LumeePage() {
-  return <Landing />;
+export default function Page() {
+  return <Moved path={PATH} />;
 }

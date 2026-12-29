@@ -1,7 +1,7 @@
 const SITE = 'https://ltatarev.github.io';
 
-// /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org). Moviest and
-// Mystery Nook have their own sites, each with its own /llms.txt.
+// /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org). Moviest,
+// Lumee and Mystery Nook have their own sites.
 export const dynamic = 'force-static';
 
 const body = `# ltatarev.github.io
@@ -11,7 +11,7 @@ const body = `# ltatarev.github.io
 ## Apps
 
 - [Moviest](https://moviest.neatlittle.app/): a free film and TV tracker for iPhone and iPad, on its own site ([llms.txt](https://moviest.neatlittle.app/llms.txt))
-- [Lumee](${SITE}/lumee/)
+- [Lumee](https://lumee.neatlittle.app/): an Instagram grid planner for iPhone and iPad, on its own site
 - [Photo Cleanup](${SITE}/photo-cleanup/)
 - [Keepsake](${SITE}/keepsake/)
 - [Mystery Nook](https://mysterynook.neatlittle.app/): a cozy logic mystery puzzle game, on its own site ([llms.txt](https://mysterynook.neatlittle.app/llms.txt))

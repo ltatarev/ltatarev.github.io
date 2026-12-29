@@ -17,8 +17,8 @@ npm run lint
 ## Structure
 
 ```
-app/          routes (/, and one folder per app under app/(product): /lumee,
-              /photo-cleanup, /keepsake; /moviest redirects, see "Moviest" below) + globals.css. /mystery-nook redirects to
+app/          routes (/, and one folder per app under app/(product): /photo-cleanup,
+              /keepsake; /lumee redirects to lumee.neatlittle.app; /moviest redirects, see "Moviest" below) + globals.css. /mystery-nook redirects to
               mysterynook.neatlittle.app, but see "Mystery Nook switch" below
 components/   UI — MenuBar, Hero/Scrapbook, Finder, ControlCenter, Reminders, Contact, Dock
 lib/          project + experience data, shared clock and reveal hooks
