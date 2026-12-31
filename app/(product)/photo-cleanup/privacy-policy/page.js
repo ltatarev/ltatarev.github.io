@@ -99,7 +99,20 @@ const sections = [
           <li>Blur and sharpness scoring, from Laplacian variance</li>
           <li>Screenshot, video and file-size detection</li>
           <li>Grouping similar photos together</li>
+          <li>
+            Reading the text and codes in your screenshots, to find sign-in codes, dates that have
+            passed, and private details such as a card number
+          </li>
         </ul>
+        <p>
+          By itself, the app reads the text of screenshots only, never of your other photos. The
+          text is used at that moment and is not kept.
+        </p>
+        <p>
+          When you tap <strong>Text</strong> on a picture, the app reads that picture and shows you
+          its words. It forgets them when you close them. They leave the app only if you copy or
+          share them yourself.
+        </p>
         <p>
           No photo, thumbnail, feature print, filename or identifier is uploaded for analysis. There
           is no cloud component to upload it to.
@@ -121,6 +134,11 @@ const sections = [
             <strong>Analysis records</strong> — for each photo: a blur score, a Vision feature
             print, the measured file size, and which version of the analysis produced them, stored
             against Apple’s internal photo identifier.
+          </li>
+          <li>
+            <strong>Screenshot answers</strong> — for each screenshot: which of the kinds above were
+            found, one date, and which version of the reader looked at it. The text itself is never
+            stored.
           </li>
           <li>
             <strong>Similarity groups</strong> — which photos were found to resemble each other, and
@@ -172,8 +190,9 @@ const sections = [
             turn on <strong>Analyze iCloud photos</strong> — which is{' '}
             <strong>off by default</strong> — Apple’s Photos framework downloads full-resolution
             copies from your own iCloud account so they can be analysed on the device. This is your
-            iCloud account talking to Apple, exactly as it does in the Photos app. It may use mobile
-            data.
+            iCloud account talking to Apple, exactly as it does in the Photos app. The same happens
+            for a single item when you tap a button that says it downloads, such as{' '}
+            <strong>Download and read</strong>. It may use mobile data.
           </li>
           <li>
             <strong>The App Store.</strong> Buying or restoring the one-time unlock is handled by
@@ -301,7 +320,7 @@ export default function PrivacyPolicyPage() {
     <LegalDoc
       title="Privacy policy"
       key="privacy-policy"
-      lastUpdated="4 August 2026"
+      lastUpdated="31 December 2026"
       shortVersion={
         <>
           <p>
