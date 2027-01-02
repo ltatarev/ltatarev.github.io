@@ -21,6 +21,7 @@ app/          routes (/, and one folder per app under app/(product): /photo-clea
               /keepsake; /lumee redirects to lumee.neatlittle.app; /moviest redirects, see "Moviest" below) + globals.css. /mystery-nook redirects to
               mysterynook.neatlittle.app, but see "Mystery Nook switch" below
 components/   UI — MenuBar, Hero/Scrapbook, Finder, ControlCenter, Reminders, Contact, Dock
+content/      Markdown copies of Photo Cleanup's legal documents, see below
 lib/          project + experience data, shared clock and reveal hooks
 public/       static assets (committed — not a build directory)
 ```
@@ -33,6 +34,13 @@ for contact. Styles live in a single `app/globals.css` using CSS custom properti
 
 Pushes to `main` run `.github/workflows/deploy.yml`, which builds the static export and
 publishes `./out` to GitHub Pages. `public/.nojekyll` keeps Pages from stripping `_next/`.
+
+## Photo Cleanup legal documents
+
+`/photocleanup/privacy-policy/` and `/photocleanup/terms-of-service/` (no hyphen, unlike
+the product page) are built from `content/photocleanup/*.md` by `lib/legal.js`. Do not edit
+those files here: the originals are in the app's repository, and its sync workflow
+overwrites the copies and adds a `.synced.json` with the time and source commit.
 
 ## Mystery Nook switch
 

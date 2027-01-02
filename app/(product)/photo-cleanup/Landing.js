@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SCREENS } from './DeviceScreens';
 import styles from './landing.module.css';
@@ -489,10 +488,11 @@ export function Landing() {
         <div className={`${styles.wrap} ${styles.footerInner}`}>
           <span className={styles.footerCopy}>© 2026 Photo Cleanup</span>
           <nav className={styles.footerLinks} aria-label="Legal">
-            <Link href="/photo-cleanup/privacy-policy/">Privacy policy</Link>
-            <Link href="/photo-cleanup/terms-of-service/">Terms of service</Link>
-            {/* a plain anchor, not next/link: the desktop is the other design
-                system and crossing to it needs a fresh document — lib/routes.js */}
+            {/* plain anchors, not next/link: these three are on the desktop, which is
+                the other design system, and crossing to it needs a fresh document —
+                lib/routes.js */}
+            <a href="/photocleanup/privacy-policy/">Privacy policy</a>
+            <a href="/photocleanup/terms-of-service/">Terms of service</a>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/">← Back to ltatarev.github.io</a>
             <a href="mailto:cistern_scooter.8r@icloud.com">Contact</a>

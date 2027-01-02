@@ -1,0 +1,4 @@
+/* The documents print their own address as link text, which is wider than a small phone. */
+.text a {
+  overflow-wrap: anywhere;
+}
